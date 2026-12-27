@@ -1,0 +1,107 @@
+/* Extra styles for the home page. It loads after style.css. */
+html { scroll-behavior: smooth; }
+h3 { margin: 0 0 8px; font: 700 27px/1.1 "Pixelify Sans", "Trebuchet MS", sans-serif; }
+
+
+/* 1. TOP OF THE PAGE */
+.scene {
+  height: 70vh;
+  min-height: 420px;
+  max-height: 760px;
+  padding: 12px var(--gap) 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;             /* hides the title once it slides out of this section */
+  background: linear-gradient(#0098ff, var(--sky) 60%, var(--cloud));
+}
+.scene nav { display: flex; gap: 24px; position: relative; z-index: 1; }
+.title { margin: auto 0; }
+.title p { margin-top: 16px; max-width: 32ch; font-size: 21px; line-height: 1.4; }
+
+
+/* 2. PROJECT CARDS */
+.projects { background: var(--dark); color: white; padding: 40px var(--gap) 96px; }
+.projects h2 { font-size: 40px; }
+.cards { max-width: 1240px; margin-top: 28px; display: grid; gap: 28px; }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  background: white;
+  color: var(--dark);
+  border: 5px solid white;
+  text-decoration: none;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.picture {
+  height: 210px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 24px;
+  overflow: hidden;
+  image-rendering: pixelated;
+  transition: background-position 0.4s;
+}
+.words { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+.more { margin-top: auto; align-self: flex-start; padding: 8px 14px; border: 3px solid var(--dark); font-weight: bold; transition: background 0.2s; }
+
+/* HOVER: the card lifts off a hard shadow, the button fills in, and the sprites start moving.
+   :focus-visible does the same for people using the Tab key. */
+.card:hover, .card:focus-visible { transform: translate(-6px, -6px); border-color: var(--sign); box-shadow: 12px 12px 0 var(--sign); outline: none; }
+.card:active { transform: none; box-shadow: none; }
+.card:hover .more, .card:focus-visible .more { background: var(--sign); }
+.card .sprite { animation-play-state: paused; }
+.card:hover .sprite, .card:focus-visible .sprite { animation-play-state: running; }
+
+/* Card pictures, one for each game */
+.ant .picture { background: url(images/bulletant/room.png) 0 0 / auto 100% repeat-x; align-items: center; gap: 60px; padding-top: 40px; }
+.ant .picture img { width: auto; height: auto; zoom: 4; transition: transform 0.3s; }
+.ant:hover img:first-child, .ant:focus-visible img:first-child { transform: translateX(4px); }
+.ant:hover img:last-child, .ant:focus-visible img:last-child { transform: translateX(-4px) rotate(-8deg); }
+
+.life .picture { background: linear-gradient(var(--sky) 60%, var(--cloud) 60% 88%, var(--dark) 88% 90%, var(--wood) 90%); padding-bottom: 25px; }
+.life .sprite { --size: 5; }
+
+.crawler .picture { background: #1a1932 url(images/dungeon/ledge.png) 0 100% / 128px auto repeat-x; padding-bottom: 82px; }
+.crawler .sprite { --size: 3; --wide: 16; --tall: 32; --frames: 4; flex: none; }
+.crawler:hover .picture, .crawler:focus-visible .picture { background-position-x: -32px; }
+.guy      { background-image: url(images/dungeon/guy-walk.png); }
+.skeleton { background-image: url(images/dungeon/skeleton-walk.png); }
+
+.text .picture { background: #161616 url(images/text-dungeon/grass.png) 0 100% / 190px auto repeat-x; align-items: center; padding: 0 24px; }
+.text .picture img { transition: transform 0.3s; }
+.text:hover .picture img, .text:focus-visible .picture img { transform: scale(1.08); }
+
+
+/* 3. ABOUT */
+.deep { padding: 96px var(--gap); background: #161616; color: #f4f4f4; }
+.deep h2 { font-size: 40px; }
+.about { max-width: 640px; }
+.about h3 { margin-top: 32px; }
+.skills { margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.skills li { padding: 6px 14px; border: 3px solid var(--sign); font-weight: bold; }
+
+
+/* 4. CONTACT */
+footer { padding-block: 48px; font-family: inherit; font-size: 17px; }
+footer h2 { font-size: 40px; }
+footer a { margin-right: 24px; font-weight: bold; }
+
+
+/* WIDER SCREENS */
+@media (min-width: 700px) {
+  .title h1 { font-size: clamp(52px, 7.5vw, 104px); }
+  .title p { font-size: 24px; }
+  .cards { grid-template-columns: 1fr 1fr; }
+}
+
+/* Phones have no hover, so the sprites just play */
+@media (hover: none) { .card .sprite { animation-play-state: running; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .card, .card * { transition: none; }
+}

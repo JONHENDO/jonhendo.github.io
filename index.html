@@ -4,8 +4,106 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Jonathan Henderson</title>
+    <meta name="description" content="Games and code by Jonathan Henderson.">
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Pixelify+Sans:wght@500;700&display=swap">
+    <link rel="stylesheet" href="style.css">   <!-- shared by every page -->
+    <link rel="stylesheet" href="home.css">    <!-- just the home page -->
   </head>
   <body>
-    <h1>Hello world!</h1>
+
+    <!-- 1. TOP OF THE PAGE
+         parallax.js moves anything with a data-speed as you scroll.
+         0 scrolls normally, and closer to 1 looks further away. -->
+    <header class="scene">
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="title" data-speed="0.4">
+        <h1>Jonathan Henderson</h1>
+        <p>Third year Computing BEng student at Edinburgh Napier, with a passion for making games and websites.</p>
+      </div>
+    </header>
+
+    <!-- 2. PROJECT CARDS: each whole card is a link -->
+    <section class="projects" id="projects">
+      <h2>Projects</h2>
+      <div class="cards">
+
+        <a class="card ant" href="bulletant.html">
+          <div class="picture"><img src="images/bulletant/spider-green.png" width="14" height="21" alt=""><img src="images/bulletant/spider-blue.png" width="26" height="31" alt=""></div>
+          <div class="words">
+            <h3>BulletAnt</h3>
+            <p>A top-down dungeon crawler full of bullets and spiders. A team project in C++ and SFML.</p>
+            <span class="more">See the project</span>
+          </div>
+        </a>
+
+        <a class="card life" href="going-through-life.html">
+          <div class="picture"><div class="sprite boy"></div><div class="sprite bear"></div></div>
+          <div class="words">
+            <h3>Going Through Life</h3>
+            <p>A game jam platformer about growing up, set in a world of toys. A team project in Godot.</p>
+            <span class="more">See the project</span>
+          </div>
+        </a>
+
+        <a class="card crawler" href="escape-the-castle.html">
+          <div class="picture"><div class="sprite guy"></div><div class="sprite skeleton"></div></div>
+          <div class="words">
+            <h3>Escape the Castle</h3>
+            <p>A point-and-click dungeon adventure in Godot. I made all the art, animation and code.</p>
+            <span class="more">See the project</span>
+          </div>
+        </a>
+
+        <a class="card text" href="text-dungeon.html">
+          <div class="picture"><img src="images/text-dungeon/title.png" width="479" height="152" alt=""></div>
+          <div class="words">
+            <h3>Dungeon</h3>
+            <p>A text adventure in Python, inspired by Zork. Read the clues, pick a door and find the key.</p>
+            <span class="more">See the project</span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- 3. ABOUT -->
+    <section class="deep" id="about">
+      <div class="about">
+        <h2>About me</h2>
+        <p>I'm a third year student at Edinburgh Napier University, and I love making games in my spare time. My favourite parts are level design and creating the assets.</p>
+        <h3>What I've worked with</h3>
+        <ul class="skills">
+          <li>Godot</li>
+          <li>Python</li>
+          <li>C++</li>
+          <li>C</li>
+          <li>C#</li>
+          <li>Java</li>
+          <li>JavaScript</li>
+          <li>HTML5</li>
+          <li>CSS</li>
+          <li>React</li>
+          <li>Node.js</li>
+          <li>Docker</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. CONTACT -->
+    <footer id="contact">
+      <h2>Get in touch</h2>
+      <!-- TO DO (jon): put your real email in both places on the next line before the site goes live -->
+      <a href="mailto:placeholder@placeholder.com">placeholder@placeholder.com</a>
+      <a href="https://www.linkedin.com/in/jonnyhendo/">LinkedIn</a>
+      <a href="https://github.com/JONHENDO">GitHub</a>
+    </footer>
+
+    <script src="parallax.js"></script>
   </body>
 </html>
