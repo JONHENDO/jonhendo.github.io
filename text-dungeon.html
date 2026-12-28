@@ -6,7 +6,7 @@
     <title>Dungeon</title>
     <meta name="description" content="A text adventure in Python, inspired by Zork, with a dungeon stored as an adjacency matrix.">
 
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Pixelify+Sans:wght@500;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Tiny5&display=swap">
     <link rel="stylesheet" href="style.css">      <!-- shared by every page -->
     <link rel="stylesheet" href="terminal.css">   <!-- just this page's look -->
   </head>
@@ -52,15 +52,15 @@
       <!-- 3. THE WRITE-UP -->
       <section>
         <h2>Two doors, one undo</h2>
-        <p>Each run builds a new dungeon of 5, 8 or 12 rooms, depending on the difficulty. Every room describes two doors. The clues are in the writing: scorch marks, smoke or claw marks mean there's something behind that door.</p>
+        <p>I made the game build a new dungeon every time you play, with 5, 8 or 12 rooms depending on the difficulty. In each room you choose between two doors, and I hid the clues in the descriptions. If you read about scorch marks, smoke or claw marks, there's something behind that door.</p>
         <p>To win, you find the Ancient Key and reach the exit. Pick a trapped door and you die, with one undo per run to scramble back.</p>
       </section>
 
       <section class="split">
         <div>
           <h2>The dungeon is a grid of 0s and 1s</h2>
-          <p>The map is an adjacency matrix. Each row is a room, and a 1 marks which room it leads to. Passages only go one way, so every choice is final.</p>
-          <p>A dictionary holds each room's name, description, doors and trap, and a set keeps track of where the player has been. Pressing M in the game shows the matrix as a map.</p>
+          <p>I stored the map as an adjacency matrix, where each row is a room and a 1 marks which room it leads to. I made the passages one-way, so you can't walk back to an earlier room.</p>
+          <p>I used a dictionary for each room's name, description, doors and trap, and a set to keep track of where you've been. You can press M in the game to see the matrix as a map.</p>
         </div>
         <div>
           <pre class="matrix">    0  1  2  3  4
@@ -76,7 +76,7 @@ EXIT| 0 0 0 0 0</pre>
 
       <section>
         <h2>Finding the way forward</h2>
-        <p>To find where a room leads, the game scans that room's row in the matrix and leaves out anywhere already visited.</p>
+        <p>I wrote a method that finds where a room leads by looking along its row in the matrix and leaving out anywhere you've already been.</p>
         <pre class="python"><code><span class="keyword">def</span> <span class="function">add_passage</span>(<span class="keyword">self</span>, <span class="variable">a</span>, <span class="variable">b</span>):
     <span class="comment"># set matrix[a][b] to 1 to create a one-way passage from room a to room b</span>
     <span class="comment"># the reverse (b to a) stays 0 so the player can never go back</span>
@@ -95,17 +95,17 @@ EXIT| 0 0 0 0 0</pre>
       <section class="split top">
         <div>
           <h2>Always possible to win</h2>
-          <p>The rooms, door descriptions and traps are picked at random, so I built in two rules that keep every run winnable. The rooms are always linked in a chain from the entrance to the exit, and the key always goes in a room that's free of traps.</p>
+          <p>I pick the rooms, door descriptions and traps at random, so I had to make sure you can always win. I link the rooms in a chain from the entrance to the exit, and I only put the key in a room that's free of traps.</p>
         </div>
         <div>
           <h2>A hall of shame</h2>
-          <p>Every finished run is saved to a CSV file with its time. The leaderboard shows the ten fastest escapes, and below them the five fastest deaths.</p>
+          <p>I save every finished run to a CSV file with its time. Then I made a leaderboard that shows the ten fastest escapes, with the five fastest deaths underneath.</p>
         </div>
       </section>
 
       <section>
         <h2>Placeholder music</h2>
-        <p>I made this track in BeepBox as a placeholder while I was building the game. The final version uses a track from The Legend of Zelda.</p>
+        <p>I made this track in BeepBox as a placeholder while I was building the game. In the final version I used a track from The Legend of Zelda.</p>
         <audio src="audio/text-dungeon.mp3" controls loop preload="none"></audio>
       </section>
     </main>

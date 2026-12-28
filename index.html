@@ -6,7 +6,7 @@
     <title>Jonathan Henderson</title>
     <meta name="description" content="Games and code by Jonathan Henderson.">
 
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Pixelify+Sans:wght@500;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Tiny5&display=swap">
     <link rel="stylesheet" href="style.css">   <!-- shared by every page -->
     <link rel="stylesheet" href="home.css">    <!-- just the home page -->
   </head>
@@ -18,6 +18,7 @@
     <header class="scene">
       <nav>
         <a href="#projects">Projects</a>
+        <a href="#games">Games</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -28,9 +29,45 @@
       </div>
     </header>
 
-    <!-- 2. PROJECT CARDS: each whole card is a link -->
+    <!-- 2. PROJECTS: websites and software -->
     <section class="projects" id="projects">
       <h2>Projects</h2>
+      <!-- To add another project, copy a whole card and change its link, picture and words -->
+      <div class="cards">
+
+        <a class="card fish" href="freshwater-fish.html">
+          <div class="picture"></div>
+          <div class="words">
+            <h3>Freshwater Fish App</h3>
+            <p>A web app that maps and charts 25 years of fish surveys in the Upper Thames. Made with Flask and D3.</p>
+            <span class="more">See the project</span>
+          </div>
+        </a>
+
+        <a class="card population" href="population.html">
+          <div class="picture" aria-hidden="true"><div>China <i>1,277,558,000</i></div><div>India <i>1,013,662,000</i></div><div>United States <i>278,357,000</i></div><div>Indonesia <i>212,107,000</i></div><div>Brazil <i>170,115,000</i></div></div>
+          <div class="words">
+            <h3>Population Information System</h3>
+            <p>A program that turns a world database into population reports. A team project in Java and MySQL.</p>
+            <span class="more">See the project</span>
+          </div>
+        </a>
+
+        <a class="card jonflix" href="jonflix.html">
+          <div class="picture"></div>
+          <div class="words">
+            <h3>JonFlix</h3>
+            <p>A movie app like Netflix, with search and favourites. I made it to teach myself React.</p>
+            <span class="more">See the project</span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- 3. GAME PROJECTS: each whole card is a link -->
+    <section class="projects" id="games">
+      <h2>Game Projects</h2>
       <div class="cards">
 
         <a class="card ant" href="bulletant.html">
@@ -72,34 +109,72 @@
       </div>
     </section>
 
-    <!-- 3. ABOUT -->
+    <!-- 4. ABOUT -->
     <section class="deep" id="about">
       <div class="about">
         <h2>About me</h2>
         <p>I'm a third year student at Edinburgh Napier University, and I love making games in my spare time. My favourite parts are level design and creating the assets.</p>
         <h3>What I've worked with</h3>
-        <ul class="skills">
-          <li>Godot</li>
-          <li>Python</li>
-          <li>C++</li>
-          <li>C</li>
-          <li>C#</li>
-          <li>Java</li>
-          <li>JavaScript</li>
-          <li>HTML5</li>
-          <li>CSS</li>
-          <li>React</li>
-          <li>Node.js</li>
-          <li>Docker</li>
-        </ul>
+        <!-- Each group has its own colour, set in home.css -->
+        <div class="skills">
+          <div class="languages">
+            <h4>Languages</h4>
+            <ul>
+              <li>Python</li>
+              <li>C++</li>
+              <li>C</li>
+              <li>C#</li>
+              <li>Java</li>
+              <li>JavaScript</li>
+              <li>GDScript</li>
+              <li>SQL</li>
+              <li>HTML5</li>
+              <li>CSS</li>
+            </ul>
+          </div>
+          <div class="games">
+            <h4>Making games</h4>
+            <ul>
+              <li>Godot</li>
+              <li>SFML</li>
+              <li>pygame</li>
+              <li>BeepBox</li>
+            </ul>
+          </div>
+          <div class="web">
+            <h4>Building websites</h4>
+            <ul>
+              <li>Flask</li>
+              <li>D3.js</li>
+              <li>Bootstrap</li>
+              <li>React</li>
+              <li>React Router</li>
+              <li>Vite</li>
+              <li>Node.js</li>
+            </ul>
+          </div>
+          <div class="tools">
+            <h4>Tools and databases</h4>
+            <ul>
+              <li>Git</li>
+              <li>GitHub</li>
+              <li>Docker</li>
+              <li>MySQL</li>
+              <li>Maven</li>
+              <li>CMake</li>
+              <li>JUnit</li>
+              <li>Zube</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 4. CONTACT -->
+    <!-- 5. CONTACT -->
     <footer id="contact">
       <h2>Get in touch</h2>
       <!-- TO DO (jon): put your real email in both places on the next line before the site goes live -->
-      <a href="mailto:jonathanhendocontact@gmail.com">jonathanhendocontact@gmail.com</a>
+      <a href="mailto:placeholder@placeholder.com">placeholder@placeholder.com</a>
       <a href="https://www.linkedin.com/in/jonnyhendo/">LinkedIn</a>
       <a href="https://github.com/JONHENDO">GitHub</a>
     </footer>

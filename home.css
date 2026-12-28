@@ -1,27 +1,29 @@
 /* Extra styles for the home page. It loads after style.css. */
 html { scroll-behavior: smooth; }
-h3 { margin: 0 0 8px; font: 700 27px/1.1 "Pixelify Sans", "Trebuchet MS", sans-serif; }
+h3 { margin: 0 0 8px; font: 30px/1.1 Tiny5, "Trebuchet MS", sans-serif; }
 
 
 /* 1. TOP OF THE PAGE */
 .scene {
-  height: 70vh;
-  min-height: 420px;
-  max-height: 760px;
+  height: 62vh;
+  min-height: 400px;
+  max-height: 640px;
   padding: 12px var(--gap) 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;             /* hides the title once it slides out of this section */
-  background: linear-gradient(#0098ff, var(--sky) 60%, var(--cloud));
+  background: linear-gradient(#0f2a5c, black);   /* dark blue at the top, black at the bottom */
+  color: white;
 }
-.scene nav { display: flex; gap: 24px; position: relative; z-index: 1; }
+.scene nav { display: flex; flex-wrap: wrap; gap: 8px 24px; position: relative; z-index: 1; }
 .title { margin: auto 0; }
-.title p { margin-top: 16px; max-width: 32ch; font-size: 21px; line-height: 1.4; }
+.title p { margin-top: 16px; max-width: 32ch; color: #c9c7d6; font-size: 21px; line-height: 1.4; }
 
 
-/* 2. PROJECT CARDS */
+/* 2 and 3. PROJECTS AND GAME PROJECTS */
 .projects { background: var(--dark); color: white; padding: 40px var(--gap) 96px; }
-.projects h2 { font-size: 40px; }
+.projects h2 { font-size: 45px; }
+.projects + .projects { padding-top: 0; }   /* the second section sits closer to the first */
 .cards { max-width: 1240px; margin-top: 28px; display: grid; gap: 28px; }
 
 .card {
@@ -75,27 +77,44 @@ h3 { margin: 0 0 8px; font: 700 27px/1.1 "Pixelify Sans", "Trebuchet MS", sans-s
 .text .picture img { transition: transform 0.3s; }
 .text:hover .picture img, .text:focus-visible .picture img { transform: scale(1.08); }
 
+.fish .picture { background: url(images/fish/map.jpg) 40% 50% / 140% auto; image-rendering: auto; }
+.fish:hover .picture, .fish:focus-visible .picture { background-position-x: 70%; }
 
-/* 3. ABOUT */
+/* Striped printer paper */
+.population .picture { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; background: repeating-linear-gradient(#dcefdf 0 42px, white 42px 84px); font: 17px/42px Consolas, "Courier New", monospace; }
+.population .picture div { display: flex; justify-content: space-between; padding: 0 20px; }
+.population .picture i { font-style: normal; }
+
+.jonflix .picture { background: #1a1a1a url(images/jonflix/posters.jpg) center top / cover; image-rendering: auto; }
+
+
+/* 4. ABOUT */
 .deep { padding: 96px var(--gap); background: #161616; color: #f4f4f4; }
-.deep h2 { font-size: 40px; }
-.about { max-width: 640px; }
-.about h3 { margin-top: 32px; }
-.skills { margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
-.skills li { padding: 6px 14px; border: 3px solid var(--sign); font-weight: bold; }
+.deep h2 { font-size: 45px; }
+.about { max-width: 1000px; }
+.about h3 { margin-top: 36px; }
+.skills { display: grid; gap: 24px 48px; margin-top: 20px; }
+.skills h4 { margin: 0 0 10px; font-size: 17px; }
+.skills ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.skills li { padding: 4px 12px; background: var(--group); color: var(--dark); font-weight: bold; }
+.languages { --group: var(--sky); }
+.games     { --group: #99e550; }
+.web       { --group: #ffab8f; }
+.tools     { --group: var(--sign); }
 
 
-/* 4. CONTACT */
+/* 5. CONTACT */
 footer { padding-block: 48px; font-family: inherit; font-size: 17px; }
-footer h2 { font-size: 40px; }
+footer h2 { font-size: 45px; }
 footer a { margin-right: 24px; font-weight: bold; }
 
 
 /* WIDER SCREENS */
 @media (min-width: 700px) {
-  .title h1 { font-size: clamp(52px, 7.5vw, 104px); }
+  .title h1 { font-size: clamp(58px, 8.5vw, 116px); }
   .title p { font-size: 24px; }
   .cards { grid-template-columns: 1fr 1fr; }
+  .skills { grid-template-columns: 1fr 1fr; }
 }
 
 /* Phones have no hover, so the sprites just play */

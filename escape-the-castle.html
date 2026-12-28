@@ -6,7 +6,7 @@
     <title>Escape the Castle</title>
     <meta name="description" content="Escape the Castle, a solo top-down, point-and-click dungeon crawler.">
 
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Pixelify+Sans:wght@500;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Tiny5&display=swap">
     <link rel="stylesheet" href="style.css">     <!-- shared by every page -->
     <link rel="stylesheet" href="dungeon.css">   <!-- just this page's colours and sprites -->
   </head>
@@ -55,8 +55,8 @@
       <section class="split">
         <div>
           <h2>A camera that follows you room by room</h2>
-          <p>Each room has a trigger area, shown in teal in this view from the Godot editor. Walking into one tells the camera to glide to that room's target point, using a half-second tween that eases in and out.</p>
-          <p>Once it arrives, the camera takes on that room's settings. It can stay inside the room's limits, follow the player, or follow them only from side to side. That lets me give every room its own feel using one script.</p>
+          <p>I gave each room a trigger area, which you can see in teal in this view from the Godot editor. When you walk into one, the camera glides over to that room, using a half-second tween that eases in and out.</p>
+          <p>I can set the camera up differently for each room. It can stay inside the room's limits, follow the player, or follow them only from side to side, so I can give every room its own feel using one script.</p>
         </div>
         <figure>
           <img src="images/dungeon/room-camera.png" width="723" height="583" alt="The dungeon in the Godot editor, with teal collision areas laid over the rooms and corridors">
@@ -66,7 +66,7 @@
 
       <section>
         <h2>Rooms that overlap</h2>
-        <p>The trigger areas can overlap at their edges, so the signal for leaving one room can arrive after the player is already in the next. The camera remembers which room it's in and ignores exit signals from any other. If the player changes room while the camera is still moving, the old tween is cancelled before the new one starts.</p>
+        <p>Some of my trigger areas overlap at the edges, so the game could tell the camera you'd left one room when you were already in the next. I fixed that by making the camera remember which room it's in and ignore exit signals from any other. If you change room while the camera is still moving, I cancel the old tween before starting the new one.</p>
         <!-- Each span says what kind of word it is, and dungeon.css gives each kind its colour -->
         <pre class="gdscript"><code><span class="keyword">func</span> <span class="new-function">move_to_room</span><span class="symbol">(</span>room<span class="symbol">:</span> <span class="my-type">RoomTrigger</span><span class="symbol">)</span> <span class="symbol">-&gt;</span> <span class="basic-type">void</span><span class="symbol">:</span>
 	<span class="flow">if</span> room <span class="symbol">==</span> <span class="variable">current_room</span><span class="symbol">:</span>

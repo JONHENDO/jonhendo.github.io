@@ -6,6 +6,7 @@ body { background: var(--shade); color: #f1ecf0; }
 
 /* This page uses the body font in bold, in place of the pixel font on the other pages */
 h2, h3, nav, footer { font-family: inherit; font-weight: bold; }
+h2 { font-size: 32px; }
 
 .sky { background: var(--shade); color: white; border: 0; }
 .intro { padding-bottom: 32px; }

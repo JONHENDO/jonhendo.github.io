@@ -19,9 +19,9 @@ body {
   font: 17px/1.6 "Atkinson Hyperlegible", Verdana, sans-serif;
 }
 
-h1, h2, nav, footer { font-family: "Pixelify Sans", "Trebuchet MS", sans-serif; }
-h1 { margin: 0; font-size: clamp(40px, 7vw, 68px); line-height: 1; }
-h2 { margin: 0 0 12px; font-size: 32px; line-height: 1.1; }
+h1, h2, nav, footer { font-family: Tiny5, "Trebuchet MS", sans-serif; font-weight: normal; }   /* Tiny5 only comes in one thickness */
+h1 { margin: 0; font-size: clamp(44px, 8vw, 76px); line-height: 1; }
+h2 { margin: 0 0 12px; font-size: 36px; line-height: 1.1; }
 p  { margin: 0 0 16px; max-width: 60ch; }
 
 a { color: inherit; display: inline-block; padding: 10px 0; }

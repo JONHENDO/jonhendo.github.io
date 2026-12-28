@@ -1,0 +1,43 @@
+/* Extra styles for the Population Information System page. It loads after style.css.
+   The look comes from old striped printer paper, because the program prints reports. */
+:root { --ink: #17352a; --stripe: #dcefdf; --paper: #fbfdf8; --sign: #a9dfb4; --dark: var(--ink); }
+
+body { background: var(--paper); color: var(--ink); }
+h1, h2, h3, nav, footer, .paper, pre { font-family: "IBM Plex Mono", Consolas, monospace; }
+h1, h2, nav, footer { font-weight: bold; }
+h1 { font-size: clamp(32px, 5.5vw, 60px); line-height: 1.1; max-width: 16ch; }
+h2 { font-size: 25px; line-height: 1.25; }
+nav, footer { font-size: 18px; }
+
+.sky { background: var(--ink); color: white; border: 0; }
+.intro { padding-bottom: 40px; }
+.intro p { max-width: 46ch; }
+.underground { background: var(--stripe); color: var(--ink); border: 0; box-shadow: none; }
+dt { color: var(--ink); font-weight: bold; }
+.top { align-items: start; }
+main > * { min-width: 0; }   /* lets the report and code scroll sideways without stretching the page */
+
+/* THE PRINTED REPORT: the dots down each side are the holes in the paper */
+.paper {
+  overflow-x: auto;
+  padding: 20px 40px;
+  background:
+    radial-gradient(circle, #b9c9bd 5px, transparent 5.5px) 0 0 / 32px 32px repeat-y,
+    radial-gradient(circle, #b9c9bd 5px, transparent 5.5px) 100% 0 / 32px 32px repeat-y,
+    white;
+  border: 1px solid #b9c9bd;
+}
+table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+th, td { padding: 8px 12px; text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+tbody tr:nth-child(odd) { background: var(--stripe); }   /* every other row is striped */
+
+pre { margin: 0 0 16px; padding: 20px; overflow-x: auto; background: var(--ink); color: #e8f5ea; font-size: 15px; line-height: 1.6; }
+pre b { color: var(--sign); }
+
+footer { background: var(--ink); color: white; }
+
+@media (max-width: 699px) {
+  .paper { font-size: 14px; padding: 12px; background: white; }   /* no room for the holes on a phone */
+  th, td { padding: 6px 8px; }
+}
