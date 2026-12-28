@@ -1,0 +1,54 @@
+/* Extra styles for the BulletAnt page. It loads after style.css.
+   The browns come from the walls of the room, and the green comes from the green spider. */
+:root { --stone: #696167; --shade: #2c252c; --black: #1a161a; --sign: #99e550; --dark: var(--black); }
+
+body { background: var(--shade); color: #f1ecf0; }
+
+/* This page uses the body font in bold, in place of the pixel font on the other pages */
+h2, h3, nav, footer { font-family: inherit; font-weight: bold; }
+h2 { font-size: 32px; }
+
+.sky { background: var(--shade); color: white; border: 0; }
+.intro { padding-bottom: 32px; }
+.logo { width: min(100%, 480px); image-rendering: auto; }   /* smooth edges, because this one is handwriting */
+
+/* The room is one 352 x 104 pixel picture, repeated across the screen */
+.room {
+  --pixel: 2px;
+  height: calc(104 * var(--pixel));
+  margin: 0 calc(-1 * var(--gap));
+  padding: calc(16 * var(--pixel)) var(--gap) 0;
+  background: url(images/bulletant/room.png) center / auto 100% repeat-x;
+  image-rendering: pixelated;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+}
+.room img { width: calc(var(--w) * var(--pixel)); animation: scuttle 0.6s steps(2) infinite; }
+.room img:nth-child(2) { animation-delay: -0.2s; }
+.room img:nth-child(3) { animation-duration: 0.9s; }
+@keyframes scuttle { to { transform: translateY(calc(-4 * var(--pixel))); } }
+
+.underground { background: var(--black); border: 0; box-shadow: none; }
+dt { font-weight: bold; }
+.button { color: var(--black); }
+
+.top { align-items: start; }
+
+/* The four parts of the team process */
+.steps { display: grid; gap: 5px; margin-top: 20px; background: var(--black); border: 5px solid var(--black); }
+.steps div { background: #3c333c; padding: 22px; }
+.steps p { margin: 0; }
+h3 { margin: 0 0 8px; font-size: 22px; line-height: 1.2; }
+
+.screenshot { image-rendering: auto; }
+figure img { border-color: var(--black); }
+.note { padding: 18px 22px; background: var(--black); max-width: none; margin: 0; }
+
+footer { background: var(--black); color: var(--sign); }
+
+@media (min-width: 700px) {
+  .room { --pixel: 3px; }
+  .steps { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .room img { animation: none; } }
