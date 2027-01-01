@@ -6,63 +6,71 @@
     <title>Dungeon</title>
     <meta name="description" content="A text adventure in Python, inspired by Zork, with a dungeon stored as an adjacency matrix.">
 
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Tiny5&display=swap">
-    <link rel="stylesheet" href="style.css">      <!-- shared by every page -->
-    <link rel="stylesheet" href="terminal.css">   <!-- just this page's look -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap">
+    <link rel="stylesheet" href="style.css">   <!-- one stylesheet for the whole site -->
   </head>
-  <body>
+  <body class="theme-text-dungeon">
 
-    <!-- 1. TOP OF THE PAGE: the title from the game's menu, and a scene made from the tiles -->
-    <header class="sky">
+    <!-- THE MENU, the same on every page. The list inside "Games" and "Projects" drops down on hover. -->
+    <header>
+      <a class="logo" href="index.html" aria-label="Jonathan Henderson, home page">JH</a>
       <nav>
-        <a href="index.html">Jonathan Henderson</a>
+      <ul>
+        <li><a href="games.html" aria-current="page">Games</a>
+          <ul>
+            <li><a href="bulletant.html">BulletAnt</a></li>
+            <li><a href="going-through-life.html">Going Through Life</a></li>
+            <li><a href="escape-the-castle.html">Escape the Castle</a></li>
+            <li><a href="text-dungeon.html">Dungeon</a></li>
+          </ul>
+        </li>
+        <li><a href="projects.html">Projects</a>
+          <ul>
+            <li><a href="freshwater-fish.html">Freshwater Fish App</a></li>
+            <li><a href="population.html">Population Information System</a></li>
+            <li><a href="jonflix.html">JonFlix</a></li>
+          </ul>
+        </li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
       </nav>
-
-      <div class="intro">
-        <h1><img src="images/text-dungeon/title.png" width="479" height="152" alt="Dungeon"></h1>
-        <p>A text adventure in Python, inspired by Zork. Read the doors carefully, because some of them have a dragon behind them.</p>
-      </div>
-
-      <!-- --w is each picture's width in pixels, so terminal.css can scale them all together -->
-      <div class="scene" aria-hidden="true">
-        <img class="extra" src="images/text-dungeon/door.png" style="--w: 48" alt="">
-        <img src="images/text-dungeon/lantern.png" style="--w: 18" alt="">
-        <img src="images/text-dungeon/creature.png" style="--w: 93" alt="">
-        <img class="extra" src="images/text-dungeon/ladder.png" style="--w: 14" alt="">
-        <img class="extra" src="images/text-dungeon/arch.png" style="--w: 32" alt="">
-      </div>
     </header>
 
-    <!-- 2. QUICK FACTS -->
-    <section class="underground">
-      <dl>
-        <div><dt>Made for</dt><dd>Algorithms and data structures coursework</dd></div>
-        <div><dt>Built with</dt><dd>Python, with pygame for sound</dd></div>
-        <div><dt>Data structures</dt><dd>Adjacency matrix, dictionary and set</dd></div>
-      </dl>
+    <!-- THE TITLE, and the GitHub button if there is one -->
+    <section class="title">
+      <h1><img class="pixels" src="images/text-dungeon/title.png" width="479" height="152" alt="Dungeon"></h1>
     </section>
 
     <main>
-      <!-- THE CLIP. muted is what lets it autoplay, and loop makes it start again. -->
-      <figure>
-        <video src="videos/text-dungeon.mp4" poster="videos/text-dungeon.jpg" width="1410" height="762" autoplay muted loop playsinline controls aria-label="A full playthrough of Dungeon on easy"></video>
-        <figcaption>A full run on Easy, from the menu to the leaderboard.</figcaption>
-      </figure>
+      <!-- THE QUICK FACTS, in a row across the top -->
+      <dl class="facts">
+        <div><dt>For</dt><dd>Algorithms and data structures coursework</dd></div>
+        <div><dt>Using</dt><dd>Python, with pygame for sound</dd></div>
+        <div><dt>Data structures</dt><dd>Adjacency matrix, dictionary and set</dd></div>
+      </dl>
 
-      <!-- 3. THE WRITE-UP -->
+      <!-- THE MAIN PICTURE OR CLIP, with the introduction down the right side -->
       <section>
-        <h2>Two doors, one undo</h2>
-        <p>I made the game build a new dungeon every time you play, with 5, 8 or 12 rooms depending on the difficulty. In each room you choose between two doors, and I hid the clues in the descriptions. If you read about scorch marks, smoke or claw marks, there's something behind that door.</p>
-        <p>To win, you find the Ancient Key and reach the exit. Pick a trapped door and you die, with one undo per run to scramble back.</p>
+        <h2 class="shout">Gameplay</h2>
+        <div class="feature">
+        <figure>
+          <video src="videos/text-dungeon.mp4" poster="videos/text-dungeon.jpg" width="1410" height="762" autoplay muted loop playsinline controls aria-label="A full playthrough of Dungeon on easy"></video>
+          <figcaption>A full run on Easy.</figcaption>
+        </figure>
+          <div>
+            <p>A text adventure in Python, inspired by Zork. You read the clues on each door, find the key and reach the exit.</p>
+          </div>
+        </div>
       </section>
 
       <section class="split">
         <div>
-          <h2>The dungeon is a grid of 0s and 1s</h2>
-          <p>I stored the map as an adjacency matrix, where each row is a room and a 1 marks which room it leads to. I made the passages one-way, so you can't walk back to an earlier room.</p>
-          <p>I used a dictionary for each room's name, description, doors and trap, and a set to keep track of where you've been. You can press M in the game to see the matrix as a map.</p>
+          <h2>Map structure</h2>
+          <p>The map is stored as an adjacency matrix. Each row is a room, and a 1 marks the room it leads to.</p>
+          <p>The rooms and traps are random, but there is always a path to the exit and the key is never in a room with a trap.</p>
         </div>
-        <div>
+        <figure>
           <pre class="matrix">    0  1  2  3  4
   ---------------
 R0  | 0 1 0 0 0
@@ -70,48 +78,34 @@ R1  | 0 0 1 0 0
 R2  | 0 0 0 1 0
 R3  | 0 0 0 0 1
 EXIT| 0 0 0 0 0</pre>
-          <small>The map for a five-room dungeon.</small>
-        </div>
+          <figcaption>The map for a five-room dungeon.</figcaption>
+        </figure>
       </section>
 
       <section>
-        <h2>Finding the way forward</h2>
-        <p>I wrote a method that finds where a room leads by looking along its row in the matrix and leaving out anywhere you've already been.</p>
-        <pre class="python"><code><span class="keyword">def</span> <span class="function">add_passage</span>(<span class="keyword">self</span>, <span class="variable">a</span>, <span class="variable">b</span>):
-    <span class="comment"># set matrix[a][b] to 1 to create a one-way passage from room a to room b</span>
-    <span class="comment"># the reverse (b to a) stays 0 so the player can never go back</span>
-    <span class="keyword">self</span>.<span class="variable">matrix</span>[<span class="variable">a</span>][<span class="variable">b</span>] = <span class="number">1</span>
-
-<span class="keyword">def</span> <span class="function">exits</span>(<span class="keyword">self</span>, <span class="variable">i</span>):
+        <h2>Finding the next room</h2>
+        <p>These methods read a room's row in the matrix and leave out rooms you've already visited.</p>
+        <pre class="python" tabindex="0"><code><span class="keyword">def</span> <span class="function">exits</span>(<span class="keyword">self</span>, <span class="variable">i</span>):
     <span class="comment"># scan row i of the matrix and return a list of rooms reachable from room i</span>
     <span class="flow">return</span> [<span class="variable">j</span> <span class="flow">for</span> <span class="variable">j</span> <span class="keyword">in</span> <span class="function">range</span>(<span class="keyword">self</span>.<span class="variable">n</span>) <span class="flow">if</span> <span class="keyword">self</span>.<span class="variable">matrix</span>[<span class="variable">i</span>][<span class="variable">j</span>]]
 
 <span class="keyword">def</span> <span class="function">next_rooms</span>(<span class="keyword">self</span>, <span class="variable">dungeon</span>):
     <span class="comment"># return all rooms reachable from the current room that haven't been visited yet</span>
     <span class="flow">return</span> [<span class="variable">r</span> <span class="flow">for</span> <span class="variable">r</span> <span class="keyword">in</span> <span class="variable">dungeon</span>.<span class="function">exits</span>(<span class="keyword">self</span>.<span class="variable">room</span>) <span class="flow">if</span> <span class="variable">r</span> <span class="keyword">not</span> <span class="keyword">in</span> <span class="keyword">self</span>.<span class="variable">visited</span>]</code></pre>
-        <small>Three methods from the Dungeon and Player classes.</small>
-      </section>
-
-      <section class="split top">
-        <div>
-          <h2>Always possible to win</h2>
-          <p>I pick the rooms, door descriptions and traps at random, so I had to make sure you can always win. I link the rooms in a chain from the entrance to the exit, and I only put the key in a room that's free of traps.</p>
-        </div>
-        <div>
-          <h2>A hall of shame</h2>
-          <p>I save every finished run to a CSV file with its time. Then I made a leaderboard that shows the ten fastest escapes, with the five fastest deaths underneath.</p>
-        </div>
       </section>
 
       <section>
-        <h2>Placeholder music</h2>
-        <p>I made this track in BeepBox as a placeholder while I was building the game. In the final version I used a track from The Legend of Zelda.</p>
-        <audio src="audio/text-dungeon.mp3" controls loop preload="none"></audio>
+        <h2>Music</h2>
+        <p>I made this track in BeepBox as a placeholder. The final version uses a track from The Legend of Zelda.</p>
+        <div class="box"><audio src="audio/text-dungeon.mp3" controls loop preload="none"></audio></div>
       </section>
+
     </main>
 
     <footer>
-      <a href="index.html">Back to the home page</a>
+      <a href="mailto:jonathanhendocontact@gmail.com">jonathanhendocontact@gmail.com</a>
+      <a href="https://www.linkedin.com/in/jonnyhendo/">LinkedIn</a>
+      <a href="https://github.com/JONHENDO">GitHub</a>
     </footer>
   </body>
 </html>

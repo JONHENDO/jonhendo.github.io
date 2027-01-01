@@ -6,108 +6,102 @@
     <title>BulletAnt</title>
     <meta name="description" content="A top-down bullet hell dungeon crawler in C++ and SFML, made by a team of three.">
 
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
-    <link rel="stylesheet" href="style.css">       <!-- shared by every page -->
-    <link rel="stylesheet" href="bulletant.css">   <!-- just this page's look -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap">
+    <link rel="stylesheet" href="style.css">   <!-- one stylesheet for the whole site -->
   </head>
-  <body>
+  <body class="theme-bulletant">
 
-    <!-- 1. TOP OF THE PAGE: the title, and a room with the mock-up sprites in it -->
-    <header class="sky">
+    <!-- THE MENU, the same on every page. The list inside "Games" and "Projects" drops down on hover. -->
+    <header>
+      <a class="logo" href="index.html" aria-label="Jonathan Henderson, home page">JH</a>
       <nav>
-        <a href="index.html">Jonathan Henderson</a>
+      <ul>
+        <li><a href="games.html" aria-current="page">Games</a>
+          <ul>
+            <li><a href="bulletant.html">BulletAnt</a></li>
+            <li><a href="going-through-life.html">Going Through Life</a></li>
+            <li><a href="escape-the-castle.html">Escape the Castle</a></li>
+            <li><a href="text-dungeon.html">Dungeon</a></li>
+          </ul>
+        </li>
+        <li><a href="projects.html">Projects</a>
+          <ul>
+            <li><a href="freshwater-fish.html">Freshwater Fish App</a></li>
+            <li><a href="population.html">Population Information System</a></li>
+            <li><a href="jonflix.html">JonFlix</a></li>
+          </ul>
+        </li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
       </nav>
-
-      <div class="intro">
-        <h1><img class="logo" src="images/bulletant/logo.png" width="796" height="140" alt="Bullet Ant"></h1>
-        <p>A top-down dungeon crawler full of bullets and spiders, built in C++.</p>
-        <p>I made it with Brannon and Oliver.</p>
-      </div>
-
-      <!-- --w is each picture's width in pixels, so bulletant.css can scale them together -->
-      <div class="room">
-        <img src="images/bulletant/spider-green.png" style="--w: 14" width="14" height="21" alt="A green spider">
-        <img src="images/bulletant/spider-purple.png" style="--w: 24" width="24" height="26" alt="A purple spider">
-        <img src="images/bulletant/spider-blue.png" style="--w: 26" width="26" height="31" alt="A blue spider">
-      </div>
     </header>
 
-    <!-- 2. QUICK FACTS -->
-    <section class="underground">
-      <dl>
-        <div><dt>Made for</dt><dd>Games Engineering module, December 2026</dd></div>
-        <div><dt>My part</dt><dd>Rooms, terrain, overheat, HUD and controller support</dd></div>
-        <div><dt>Built with</dt><dd>C++, SFML and CMake</dd></div>
-      </dl>
+    <!-- THE TITLE, and the GitHub button if there is one -->
+    <section class="title">
+      <h1><img src="images/bulletant/logo.png" width="796" height="140" alt="Bullet Ant"></h1>
+      <a class="button" href="https://github.com/brannn27/BulletAnt"><img src="images/icons/github.svg" width="22" height="22" alt="">See the code on GitHub</a>
     </section>
 
     <main>
-      <!-- TO ADD (jon): a gameplay clip, copied from the <figure> on another project page -->
+      <!-- THE QUICK FACTS, in a row across the top -->
+      <dl class="facts">
+        <div><dt>For</dt><dd>Games Engineering module, December 2026</dd></div>
+        <div><dt>I did</dt><dd>The rooms, terrain, overheat gauge, HUD and controller support</dd></div>
+        <div><dt>Using</dt><dd>C++, SFML and CMake</dd></div>
+      </dl>
 
-      <!-- 3. THE WRITE-UP -->
-      <section class="split top">
-        <div>
-          <h2>Clear the room, pick an upgrade</h2>
-          <p>When you walk into a room, the doors lock until every enemy is gone. Clear it and you choose one of three upgrades, then move on. There are five rooms, and a spider boss waits at the end.</p>
-          <p>I made an overheat gauge that goes up with every shot. If you fill it, your gun locks until it has cooled all the way down, so you have to time your shots.</p>
-        </div>
-        <div>
-          <h2>What I did</h2>
-          <ul>
-            <li>Built the first room and its exit door, then the five-room sequence and the moves between rooms</li>
-            <li>Designed a different terrain layout for each room</li>
-            <li>Made the overheat mechanic</li>
-            <li>Wrote a reusable cooldown display for the HUD</li>
-            <li>Added controller support</li>
-          </ul>
-          <p><a class="button" href="https://github.com/brannn27/BulletAnt">See the code on GitHub</a></p>
-        </div>
-      </section>
-
-      <!-- 4. THE TEAM PROCESS -->
+      <!-- THE MAIN PICTURE OR CLIP, with the introduction down the right side -->
       <section>
-        <h2>How we worked as a team</h2>
-        <div class="steps">
-          <div>
-            <h3>Design document</h3>
-            <p>We planned the game in a design document, then recorded what we changed and why. We dropped the Box2D physics library, for example, because simple circle and rectangle checks covered everything the game needed.</p>
+        <h2 class="shout">Gameplay</h2>
+        <div class="feature">
+        <figure>
+          <div class="room mock-up">
+            <img src="images/bulletant/spider-green.png" style="--w: 14" alt="A green spider">
+            <img src="images/bulletant/spider-blue.png" style="--w: 26" alt="A blue spider">
+            <img src="images/bulletant/spider-purple.png" style="--w: 24" alt="A purple spider">
           </div>
+          <figcaption>A mock-up of a room. The finished game uses coloured shapes.</figcaption>
+        </figure>
           <div>
-            <h3>Zube board</h3>
-            <p>We split the work into milestones on a Kanban board. For the first build I took the room, one teammate took the enemies and the other took shooting. Then we merged them into a playable version.</p>
-          </div>
-          <div>
-            <h3>Git branches</h3>
-            <p>We kept stable builds on our main branch and used develop to bring our work together. When we were working at the same time, we gave each feature its own branch. We made 57 commits to main.</p>
-          </div>
-          <div>
-            <h3>Playtesting</h3>
-            <p>Every playtester found the boss hard at first. After a few tries, and some different upgrades, they learned to beat her by dodging, which is what we wanted the game to teach.</p>
+            <p>A top-down dungeon crawler with five rooms and a spider boss. You clear each room, then choose one of three upgrades.</p>
+            <p>I made it alongside two teammates.</p>
           </div>
         </div>
       </section>
 
-      <figure>
-        <img class="screenshot" src="images/bulletant/zube.png" width="1406" height="871" alt="Zube bar chart of story points finished each day. 2 on 30 November, 3.5 on 1 December, 12.5 on 2 December and 10 on 4 December.">
-        <figcaption>Story points we finished each day on Zube, in the last week of the project.</figcaption>
-      </figure>
-
-      <section class="split top">
+      <section class="split">
         <div>
-          <h2>Rooms are just a list</h2>
-          <p>We put all the rooms in one list, with a short entry for each room's colour, doors, enemies and terrain. That meant we could add a new room just by adding an entry.</p>
+          <h2>Teamwork</h2>
+          <p>We planned the game in a design document and split the work up on a Zube board.</p>
+          <p>Stable builds stayed on the main branch, and we merged our work together on develop.</p>
         </div>
-        <div>
-          <h2>What we'd do next</h2>
-          <p>We'd split our main game scene into smaller classes. That would make merges smoother and the code easier to look after. We'd also add rooms that are generated at random, so that each run is different.</p>
-        </div>
+        <figure>
+          <img class="screenshot" src="images/bulletant/zube.png" width="1406" height="871" alt="Zube bar chart of story points finished each day. 2 on 30 November, 3.5 on 1 December, 12.5 on 2 December and 10 on 4 December.">
+          <figcaption>Story points finished each day in the last week.</figcaption>
+        </figure>
       </section>
 
-      <p class="note">The spiders on this page are mock-up sprites from our design stage. We drew the finished game with coloured shapes.</p>
+      <section>
+        <h2>Room structure</h2>
+        <p>All the rooms are stored in one list. Each entry sets a room's colour, doors, enemies and terrain, so we could add a new room by adding an entry.</p>
+      </section>
+
+      <section>
+        <h2>Art</h2>
+        <ul class="art">
+          <li><img src="images/bulletant/spider-green.png" style="width: 56px" alt="">Green spider</li>
+          <li><img src="images/bulletant/spider-purple.png" style="width: 96px" alt="">Purple spider</li>
+          <li><img src="images/bulletant/spider-blue.png" style="width: 104px" alt="">Blue spider</li>
+        </ul>
+      </section>
+
     </main>
 
     <footer>
-      <a href="index.html">Back to the home page</a>
+      <a href="mailto:jonathanhendocontact@gmail.com">jonathanhendocontact@gmail.com</a>
+      <a href="https://www.linkedin.com/in/jonnyhendo/">LinkedIn</a>
+      <a href="https://github.com/JONHENDO">GitHub</a>
     </footer>
   </body>
 </html>

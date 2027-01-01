@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Games by Jonathan</title>
+    <meta name="description" content="The games Jonathan Henderson has made.">
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap">
+    <link rel="stylesheet" href="style.css">   <!-- one stylesheet for the whole site -->
+  </head>
+  <body>
+
+    <!-- THE MENU, the same on every page. The list inside "Games" and "Projects" drops down on hover. -->
+    <header>
+      <a class="logo" href="index.html" aria-label="Jonathan Henderson, home page">JH</a>
+      <nav>
+      <ul>
+        <li><a href="games.html" aria-current="page">Games</a>
+          <ul>
+            <li><a href="bulletant.html">BulletAnt</a></li>
+            <li><a href="going-through-life.html">Going Through Life</a></li>
+            <li><a href="escape-the-castle.html">Escape the Castle</a></li>
+            <li><a href="text-dungeon.html">Dungeon</a></li>
+          </ul>
+        </li>
+        <li><a href="projects.html">Projects</a>
+          <ul>
+            <li><a href="freshwater-fish.html">Freshwater Fish App</a></li>
+            <li><a href="population.html">Population Information System</a></li>
+            <li><a href="jonflix.html">JonFlix</a></li>
+          </ul>
+        </li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h1 class="hidden">Games</h1>
+      <!-- Each game is its logo with a few words under it, and the whole thing is a link -->
+      <div class="logos">
+        <a href="escape-the-castle.html">
+          <span class="lettering"><span class="castle-name">Escape the <b>Castle</b></span></span>
+          <p><i>Escape the Castle</i> is a point-and-click dungeon adventure in Godot. I made all the art, animation and code.</p>
+        </a>
+        <a href="bulletant.html">
+          <span class="lettering"><img src="images/bulletant/logo.png" width="796" height="140" alt="Bullet Ant"></span>
+          <p><i>BulletAnt</i> is a top-down dungeon crawler full of bullets and spiders. I made it in a team of three, in C++ and SFML.</p>
+        </a>
+        <a href="going-through-life.html">
+          <span class="lettering"><img class="pixels" src="images/life-sign.png" width="156" height="51" alt="Going Through Life!"></span>
+          <p><i>Going Through Life</i> is a game jam platformer about growing up, set in a world of toys. I made it in a team of three, in Godot.</p>
+        </a>
+        <a href="text-dungeon.html">
+          <span class="lettering"><img class="pixels" src="images/text-dungeon/title.png" width="479" height="152" alt="Dungeon"></span>
+          <p><i>Dungeon</i> is a text adventure in Python, inspired by Zork. Read the clues, pick a door and find the key.</p>
+        </a>
+      </div>
+    </main>
+
+    <footer>
+      <a href="mailto:jonathanhendocontact@gmail.com">jonathanhendocontact@gmail.com</a>
+      <a href="https://www.linkedin.com/in/jonnyhendo/">LinkedIn</a>
+      <a href="https://github.com/JONHENDO">GitHub</a>
+    </footer>
+  </body>
+</html>

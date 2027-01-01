@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Projects by Jonathan</title>
+    <meta name="description" content="The websites and software Jonathan Henderson has made.">
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap">
+    <link rel="stylesheet" href="style.css">   <!-- one stylesheet for the whole site -->
+  </head>
+  <body>
+
+    <!-- THE MENU, the same on every page. The list inside "Games" and "Projects" drops down on hover. -->
+    <header>
+      <a class="logo" href="index.html" aria-label="Jonathan Henderson, home page">JH</a>
+      <nav>
+      <ul>
+        <li><a href="games.html">Games</a>
+          <ul>
+            <li><a href="bulletant.html">BulletAnt</a></li>
+            <li><a href="going-through-life.html">Going Through Life</a></li>
+            <li><a href="escape-the-castle.html">Escape the Castle</a></li>
+            <li><a href="text-dungeon.html">Dungeon</a></li>
+          </ul>
+        </li>
+        <li><a href="projects.html" aria-current="page">Projects</a>
+          <ul>
+            <li><a href="freshwater-fish.html">Freshwater Fish App</a></li>
+            <li><a href="population.html">Population Information System</a></li>
+            <li><a href="jonflix.html">JonFlix</a></li>
+          </ul>
+        </li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h1 class="hidden">Websites and Software</h1>
+      <!-- Each project is a picture with a few words under it, and the whole thing is a link -->
+      <div class="logos threes">
+        <a href="freshwater-fish.html">
+          <div class="pic "><img src="images/fish/map.jpg" alt=""></div>
+          <p>The <i>Freshwater Fish App</i> is a web app that maps and charts 25 years of fish surveys in the Upper Thames. Made with Flask and D3.</p>
+        </a>
+        <a href="population.html">
+          <div class="pic numbers"><div>China <span>1,277,558,000</span></div><div>India <span>1,013,662,000</span></div><div>United States <span>278,357,000</span></div><div>Indonesia <span>212,107,000</span></div><div>Brazil <span>170,115,000</span></div></div>
+          <p>The <i>Population Information System</i> is a program that turns a world database into population reports. A team project in Java and MySQL.</p>
+        </a>
+        <a href="jonflix.html">
+          <div class="pic "><img src="images/jonflix/home.jpg" alt=""></div>
+          <p><i>JonFlix</i> is a movie app like Netflix, with search and favourites. I made it to teach myself React.</p>
+        </a>
+      </div>
+    </main>
+
+    <footer>
+      <a href="mailto:jonathanhendocontact@gmail.com">jonathanhendocontact@gmail.com</a>
+      <a href="https://www.linkedin.com/in/jonnyhendo/">LinkedIn</a>
+      <a href="https://github.com/JONHENDO">GitHub</a>
+    </footer>
+  </body>
+</html>

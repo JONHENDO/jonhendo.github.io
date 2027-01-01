@@ -4,180 +4,99 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Jonathan Henderson</title>
-    <meta name="description" content="Games and code by Jonathan Henderson.">
+    <meta name="description" content="Games, websites and software by Jonathan Henderson.">
 
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Tiny5&display=swap">
-    <link rel="stylesheet" href="style.css">   <!-- shared by every page -->
-    <link rel="stylesheet" href="home.css">    <!-- just the home page -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap">
+    <link rel="stylesheet" href="style.css">   <!-- one stylesheet for the whole site -->
   </head>
   <body>
 
-    <!-- 1. TOP OF THE PAGE
-         parallax.js moves anything with a data-speed as you scroll.
-         0 scrolls normally, and closer to 1 looks further away. -->
-    <header class="scene">
+    <!-- THE MENU, the same on every page. The list inside "Games" and "Projects" drops down on hover. -->
+    <header>
+      <a class="logo" href="index.html" aria-label="Jonathan Henderson, home page">JH</a>
       <nav>
-        <a href="#projects">Projects</a>
-        <a href="#games">Games</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+      <ul>
+        <li><a href="games.html">Games</a>
+          <ul>
+            <li><a href="bulletant.html">BulletAnt</a></li>
+            <li><a href="going-through-life.html">Going Through Life</a></li>
+            <li><a href="escape-the-castle.html">Escape the Castle</a></li>
+            <li><a href="text-dungeon.html">Dungeon</a></li>
+          </ul>
+        </li>
+        <li><a href="projects.html">Projects</a>
+          <ul>
+            <li><a href="freshwater-fish.html">Freshwater Fish App</a></li>
+            <li><a href="population.html">Population Information System</a></li>
+            <li><a href="jonflix.html">JonFlix</a></li>
+          </ul>
+        </li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
       </nav>
-
-      <div class="title" data-speed="0.4">
-        <h1>Jonathan Henderson</h1>
-        <p>Third year Computing BEng student at Edinburgh Napier, with a passion for making games and websites.</p>
-      </div>
     </header>
 
-    <!-- 2. PROJECTS: websites and software -->
-    <section class="projects" id="projects">
-      <h2>Projects</h2>
-      <!-- To add another project, copy a whole card and change its link, picture and words -->
-      <div class="cards">
-
-        <a class="card fish" href="freshwater-fish.html">
-          <div class="picture"></div>
-          <div class="words">
-            <h3>Freshwater Fish App</h3>
-            <p>A web app that maps and charts 25 years of fish surveys in the Upper Thames. Made with Flask and D3.</p>
-            <span class="more">See the project</span>
-          </div>
-        </a>
-
-        <a class="card population" href="population.html">
-          <div class="picture" aria-hidden="true"><div>China <i>1,277,558,000</i></div><div>India <i>1,013,662,000</i></div><div>United States <i>278,357,000</i></div><div>Indonesia <i>212,107,000</i></div><div>Brazil <i>170,115,000</i></div></div>
-          <div class="words">
-            <h3>Population Information System</h3>
-            <p>A program that turns a world database into population reports. A team project in Java and MySQL.</p>
-            <span class="more">See the project</span>
-          </div>
-        </a>
-
-        <a class="card jonflix" href="jonflix.html">
-          <div class="picture"></div>
-          <div class="words">
-            <h3>JonFlix</h3>
-            <p>A movie app like Netflix, with search and favourites. I made it to teach myself React.</p>
-            <span class="more">See the project</span>
-          </div>
-        </a>
-
-      </div>
+    <!-- YOUR NAME, with a short intro beside it -->
+    <section class="hello">
+      <h1>Jonathan <b>Henderson</b></h1>
+      <p>I'm a third year Computing BEng student at Edinburgh Napier, with a passion for making games and websites.</p>
     </section>
 
-    <!-- 3. GAME PROJECTS: each whole card is a link -->
-    <section class="projects" id="games">
-      <h2>Game Projects</h2>
-      <div class="cards">
-
-        <a class="card ant" href="bulletant.html">
-          <div class="picture"><img src="images/bulletant/spider-green.png" width="14" height="21" alt=""><img src="images/bulletant/spider-blue.png" width="26" height="31" alt=""></div>
-          <div class="words">
-            <h3>BulletAnt</h3>
-            <p>A top-down dungeon crawler full of bullets and spiders. A team project in C++ and SFML.</p>
-            <span class="more">See the project</span>
-          </div>
+    <main>
+      <!-- To add a project, copy a whole <a> and change its link, picture and words -->
+      <section>
+        <h2 class="middle">Games</h2>
+        <div class="tiles pairs">
+        <a href="bulletant.html">
+          <div class="pic room"><img src="images/bulletant/spider-green.png" style="--w: 14" alt=""><img src="images/bulletant/spider-blue.png" style="--w: 26" alt=""></div>
+          <b>BulletAnt</b>
+          <span>Team game in C++ and SFML</span>
         </a>
-
-        <a class="card life" href="going-through-life.html">
-          <div class="picture"><div class="sprite boy"></div><div class="sprite bear"></div></div>
-          <div class="words">
-            <h3>Going Through Life</h3>
-            <p>A game jam platformer about growing up, set in a world of toys. A team project in Godot.</p>
-            <span class="more">See the project</span>
-          </div>
+        <a href="going-through-life.html">
+          <div class="pic "><img src="videos/going-through-life.jpg" alt=""></div>
+          <b>Going Through Life</b>
+          <span>Team game jam in Godot</span>
         </a>
-
-        <a class="card crawler" href="escape-the-castle.html">
-          <div class="picture"><div class="sprite guy"></div><div class="sprite skeleton"></div></div>
-          <div class="words">
-            <h3>Escape the Castle</h3>
-            <p>A point-and-click dungeon adventure in Godot. I made all the art, animation and code.</p>
-            <span class="more">See the project</span>
-          </div>
+        <a href="escape-the-castle.html">
+          <div class="pic name"><span class="castle-name">Escape the <b>Castle</b></span></div>
+          <b>Escape the Castle</b>
+          <span>Solo game in Godot</span>
         </a>
-
-        <a class="card text" href="text-dungeon.html">
-          <div class="picture"><img src="images/text-dungeon/title.png" width="479" height="152" alt=""></div>
-          <div class="words">
-            <h3>Dungeon</h3>
-            <p>A text adventure in Python, inspired by Zork. Read the clues, pick a door and find the key.</p>
-            <span class="more">See the project</span>
-          </div>
+        <a href="text-dungeon.html">
+          <div class="pic dungeon"><img src="images/text-dungeon/title.png" alt=""></div>
+          <b>Dungeon</b>
+          <span>Text adventure in Python</span>
         </a>
-
-      </div>
-    </section>
-
-    <!-- 4. ABOUT -->
-    <section class="deep" id="about">
-      <div class="about">
-        <h2>About me</h2>
-        <p>I'm a third year student at Edinburgh Napier University, and I love making games in my spare time. My favourite parts are level design and creating the assets.</p>
-        <h3>What I've worked with</h3>
-        <!-- Each group has its own colour, set in home.css -->
-        <div class="skills">
-          <div class="languages">
-            <h4>Languages</h4>
-            <ul>
-              <li>Python</li>
-              <li>C++</li>
-              <li>C</li>
-              <li>C#</li>
-              <li>Java</li>
-              <li>JavaScript</li>
-              <li>GDScript</li>
-              <li>SQL</li>
-              <li>HTML5</li>
-              <li>CSS</li>
-            </ul>
-          </div>
-          <div class="games">
-            <h4>Making games</h4>
-            <ul>
-              <li>Godot</li>
-              <li>SFML</li>
-              <li>pygame</li>
-              <li>BeepBox</li>
-            </ul>
-          </div>
-          <div class="web">
-            <h4>Building websites</h4>
-            <ul>
-              <li>Flask</li>
-              <li>D3.js</li>
-              <li>Bootstrap</li>
-              <li>React</li>
-              <li>React Router</li>
-              <li>Vite</li>
-              <li>Node.js</li>
-            </ul>
-          </div>
-          <div class="tools">
-            <h4>Tools and databases</h4>
-            <ul>
-              <li>Git</li>
-              <li>GitHub</li>
-              <li>Docker</li>
-              <li>MySQL</li>
-              <li>Maven</li>
-              <li>CMake</li>
-              <li>JUnit</li>
-              <li>Zube</li>
-            </ul>
-          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 5. CONTACT -->
-    <footer id="contact">
-      <h2>Get in touch</h2>
+      <section>
+        <h2 class="middle">Websites and Software</h2>
+        <div class="tiles">
+        <a href="freshwater-fish.html">
+          <div class="pic "><img src="images/fish/map.jpg" alt=""></div>
+          <b>Freshwater Fish App</b>
+          <span>Web app in Flask and D3</span>
+        </a>
+        <a href="population.html">
+          <div class="pic numbers"><div>China <span>1,277,558,000</span></div><div>India <span>1,013,662,000</span></div><div>United States <span>278,357,000</span></div><div>Indonesia <span>212,107,000</span></div><div>Brazil <span>170,115,000</span></div></div>
+          <b>Population Information System</b>
+          <span>Team project in Java and MySQL</span>
+        </a>
+        <a href="jonflix.html">
+          <div class="pic "><img src="images/jonflix/home.jpg" alt=""></div>
+          <b>JonFlix</b>
+          <span>Movie app in React</span>
+        </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
       <a href="mailto:jonathanhendocontact@gmail.com">jonathanhendocontact@gmail.com</a>
       <a href="https://www.linkedin.com/in/jonnyhendo/">LinkedIn</a>
       <a href="https://github.com/JONHENDO">GitHub</a>
     </footer>
-
-    <script src="parallax.js"></script>
   </body>
 </html>
