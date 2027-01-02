@@ -3,67 +3,674 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Jonathan Henderson</title>
+    <title>Portfolio, studio style</title>
+    <meta name="claude:search" content="Preview of a student game developer's portfolio website: black background, light blue lettering and pixel art, in the style of an indie game studio site. Menu links open the games, projects, about and contact pages and seven project pages.">
     <meta name="description" content="Games, websites and software by Jonathan Henderson.">
 
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap">
-    <link rel="stylesheet" href="style.css">   <!-- one stylesheet for the whole site -->
+    <link rel="stylesheet" href="style.css">
   </head>
   <body>
+<div id="view"></div>
+<template id="page-about" data-theme-class="">
 
-    <!-- THE MENU, the same on every page. The list inside "Games" and "Projects" drops down on hover. -->
+    <!-- Menu -->
     <header>
-      <a class="logo" href="index.html" aria-label="Jonathan Henderson, home page">JH</a>
+      <a class="logo" href="#index" aria-label="Jonathan Henderson, home page">JH</a>
       <nav>
       <ul>
-        <li><a href="games.html">Games</a>
+        <li><a href="#games">Games</a>
           <ul>
-            <li><a href="bulletant.html">BulletAnt</a></li>
-            <li><a href="going-through-life.html">Going Through Life</a></li>
-            <li><a href="escape-the-castle.html">Escape the Castle</a></li>
-            <li><a href="text-dungeon.html">Dungeon</a></li>
+            <li><a href="#bulletant">BulletAnt</a></li>
+            <li><a href="#going-through-life">Going Through Life</a></li>
+            <li><a href="#escape-the-castle">Escape the Castle</a></li>
+            <li><a href="#text-dungeon">Dungeon</a></li>
           </ul>
         </li>
-        <li><a href="projects.html">Projects</a>
+        <li><a href="#projects">Projects</a>
           <ul>
-            <li><a href="freshwater-fish.html">Freshwater Fish App</a></li>
-            <li><a href="population.html">Population Information System</a></li>
-            <li><a href="jonflix.html">JonFlix</a></li>
+            <li><a href="#freshwater-fish">Freshwater Fish App</a></li>
+            <li><a href="#population">Population Information System</a></li>
+            <li><a href="#jonflix">JonFlix</a></li>
           </ul>
         </li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href="#about" aria-current="page">About</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
       </nav>
     </header>
 
-    <!-- YOUR NAME, with a short intro beside it -->
+    <main class="two">
+      <section>
+        <h1>About Me</h1>
+        <p>I'm a third year student at Edinburgh Napier University, and I love making games in my spare time. My favourite parts are level design and creating the assets.</p>
+        <p><b>Want to see them?</b><br>Have a look at my <a href="#games">games</a> and my <a href="#projects">other projects</a>.</p>
+      </section>
+      <section>
+        <h2>What I've Worked With</h2>
+          <!-- Skills -->
+          <div class="skills">
+            <div>
+              <h3>Languages</h3>
+              <ul>
+                <li style="color: #4b8bbe"><img src="images/icons/python.svg" width="18" height="18" alt="">Python</li>
+                <li style="color: #659ad2"><img src="images/icons/cplusplus.svg" width="18" height="18" alt="">C++</li>
+                <li style="color: #a8b9cc"><img src="images/icons/c.svg" width="18" height="18" alt="">C</li>
+                <li style="color: #9b7bea"><img src="images/icons/csharp.svg" width="18" height="18" alt="">C#</li>
+                <li style="color: #f89820"><img src="images/icons/openjdk.svg" width="18" height="18" alt="">Java</li>
+                <li style="color: #f7df1e"><img src="images/icons/javascript.svg" width="18" height="18" alt="">JavaScript</li>
+                <li style="color: #478cbf"><img src="images/icons/godotengine.svg" width="18" height="18" alt="">GDScript</li>
+                <li style="color: #e38c00"><img src="images/icons/database.svg" width="18" height="18" alt="">SQL</li>
+                <li style="color: #e9562e"><img src="images/icons/html5.svg" width="18" height="18" alt="">HTML5</li>
+                <li style="color: #a97be0"><img src="images/icons/css.svg" width="18" height="18" alt="">CSS</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Making games</h3>
+              <ul>
+                <li style="color: #478cbf"><img src="images/icons/godotengine.svg" width="18" height="18" alt="">Godot</li>
+                <li style="color: #8cc445"><img src="images/icons/sfml.svg" width="18" height="18" alt="">SFML</li>
+                <li style="color: #5fd35f"><img src="images/icons/controller.svg" width="18" height="18" alt="">pygame</li>
+                <li style="color: #9988ff"><img src="images/icons/music.svg" width="18" height="18" alt="">BeepBox</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Building websites</h3>
+              <ul>
+                <li style="color: #3babc3"><img src="images/icons/flask.svg" width="18" height="18" alt="">Flask</li>
+                <li style="color: #f9a03c"><img src="images/icons/d3.svg" width="18" height="18" alt="">D3.js</li>
+                <li style="color: #9a75d8"><img src="images/icons/bootstrap.svg" width="18" height="18" alt="">Bootstrap</li>
+                <li style="color: #61dafb"><img src="images/icons/react.svg" width="18" height="18" alt="">React</li>
+                <li style="color: #e25a5d"><img src="images/icons/reactrouter.svg" width="18" height="18" alt="">React Router</li>
+                <li style="color: #a75dff"><img src="images/icons/vite.svg" width="18" height="18" alt="">Vite</li>
+                <li style="color: #5fa04e"><img src="images/icons/nodedotjs.svg" width="18" height="18" alt="">Node.js</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Tools and databases</h3>
+              <ul>
+                <li style="color: #f04133"><img src="images/icons/git.svg" width="18" height="18" alt="">Git</li>
+                <li style="color: #ffffff"><img src="images/icons/github.svg" width="18" height="18" alt="">GitHub</li>
+                <li style="color: #6576ff"><img src="images/icons/docker.svg" width="18" height="18" alt="">Docker</li>
+                <li style="color: #5b90bb"><img src="images/icons/mysql.svg" width="18" height="18" alt="">MySQL</li>
+                <li style="color: #e8506a"><img src="images/icons/apachemaven.svg" width="18" height="18" alt="">Maven</li>
+                <li style="color: #4f93d2"><img src="images/icons/cmake.svg" width="18" height="18" alt="">CMake</li>
+                <li style="color: #25a162"><img src="images/icons/junit5.svg" width="18" height="18" alt="">JUnit</li>
+                <li style="color: #8fd0ff"><img src="images/icons/board.svg" width="18" height="18" alt="">Zube</li>
+              </ul>
+            </div>
+          </div>
+      </section>
+    </main>
+
+    <footer>
+      <a href="mailto:jonathanhendocontact@gmail.com">jonathanhendocontact@gmail.com</a>
+      <a href="https://www.linkedin.com/in/jonnyhendo/">LinkedIn</a>
+      <a href="https://github.com/JONHENDO">GitHub</a>
+    </footer>
+  </template>
+<template id="page-bulletant" data-theme-class="theme-bulletant">
+
+    <!-- Menu -->
+    <header>
+      <a class="logo" href="#index" aria-label="Jonathan Henderson, home page">JH</a>
+      <nav>
+      <ul>
+        <li><a href="#games" aria-current="page">Games</a>
+          <ul>
+            <li><a href="#bulletant">BulletAnt</a></li>
+            <li><a href="#going-through-life">Going Through Life</a></li>
+            <li><a href="#escape-the-castle">Escape the Castle</a></li>
+            <li><a href="#text-dungeon">Dungeon</a></li>
+          </ul>
+        </li>
+        <li><a href="#projects">Projects</a>
+          <ul>
+            <li><a href="#freshwater-fish">Freshwater Fish App</a></li>
+            <li><a href="#population">Population Information System</a></li>
+            <li><a href="#jonflix">JonFlix</a></li>
+          </ul>
+        </li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      </nav>
+    </header>
+
+    <!-- Title -->
+    <section class="title">
+      <h1><img src="images/bulletant/logo.png" width="796" height="140" alt="Bullet Ant"></h1>
+      <a class="button" href="https://github.com/brannn27/BulletAnt"><img src="images/icons/github.svg" width="22" height="22" alt="">See the code on GitHub</a>
+    </section>
+
+    <main>
+      <!-- Project info -->
+      <dl class="facts">
+        <div><dt>For</dt><dd>Games Engineering module, December 2026</dd></div>
+        <div><dt>I did</dt><dd>The rooms, terrain, overheat gauge, HUD and controller support</dd></div>
+        <div><dt>Using</dt><dd>C++, SFML and CMake</dd></div>
+      </dl>
+
+      <!-- Main picture or video -->
+      <section>
+        <h2 class="shout">Gameplay</h2>
+        <div class="feature">
+        <figure>
+          <video src="videos/bulletant.mp4" poster="videos/bulletant.jpg" width="1920" height="1080" autoplay muted loop playsinline controls aria-label="Gameplay clip of BulletAnt: shooting in the first room, going through the exit door, then fighting swarmlings and a spitling"></video>
+          <figcaption>Going through the exit door into a room of spiders.</figcaption>
+        </figure>
+          <div>
+            <p>A top-down dungeon crawler with five rooms and a spider boss. You clear each room, then choose one of three upgrades.</p>
+            <p>I made it alongside two teammates.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="split">
+        <div>
+          <h2>Teamwork</h2>
+          <p>We planned the game in a design document and split the work up on a Zube board.</p>
+          <p>Stable builds stayed on the main branch, and we merged our work together on develop.</p>
+        </div>
+        <figure>
+          <img class="screenshot" src="images/bulletant/zube.png" width="1406" height="871" alt="Zube bar chart of story points finished each day. 2 on 30 November, 3.5 on 1 December, 12.5 on 2 December and 10 on 4 December.">
+          <figcaption>Story points finished each day in the last week.</figcaption>
+        </figure>
+      </section>
+
+      <section class="split">
+        <div>
+          <h2>Design mock-up</h2>
+          <p>Before we built anything, we mocked up the game screen in our design document.</p>
+          <p>The finished game kept the upgrades, the room counter and a dodge cooldown, but swapped the hearts for a health bar.</p>
+        </div>
+        <figure>
+          <img class="screenshot" src="images/bulletant/mockup.png" width="781" height="592" alt="Mock-up of the game screen: five hearts for health, upgrade icons, a room counter reading Room 1/10, a dash cooldown icon, a blue player, two red enemies and a grey cover block">
+          <figcaption>The screen mock-up from our design stage.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Room structure</h2>
+        <p>All the rooms are stored in one list. Each entry sets a room's colour, doors, enemies and terrain, so we could add a new room by adding an entry.</p>
+      </section>
+
+      <section>
+        <h2>Art</h2>
+        <ul class="art">
+          <li><img src="images/bulletant/spider-green.png" style="width: 56px" alt="">Green spider</li>
+          <li><img src="images/bulletant/spider-purple.png" style="width: 96px" alt="">Purple spider</li>
+          <li><img src="images/bulletant/spider-blue.png" style="width: 104px" alt="">Blue spider</li>
+        </ul>
+      </section>
+
+    </main>
+
+    <footer>
+      <a href="mailto:jonathanhendocontact@gmail.com">jonathanhendocontact@gmail.com</a>
+      <a href="https://www.linkedin.com/in/jonnyhendo/">LinkedIn</a>
+      <a href="https://github.com/JONHENDO">GitHub</a>
+    </footer>
+  </template>
+<template id="page-contact" data-theme-class="">
+
+    <!-- Menu -->
+    <header>
+      <a class="logo" href="#index" aria-label="Jonathan Henderson, home page">JH</a>
+      <nav>
+      <ul>
+        <li><a href="#games">Games</a>
+          <ul>
+            <li><a href="#bulletant">BulletAnt</a></li>
+            <li><a href="#going-through-life">Going Through Life</a></li>
+            <li><a href="#escape-the-castle">Escape the Castle</a></li>
+            <li><a href="#text-dungeon">Dungeon</a></li>
+          </ul>
+        </li>
+        <li><a href="#projects">Projects</a>
+          <ul>
+            <li><a href="#freshwater-fish">Freshwater Fish App</a></li>
+            <li><a href="#population">Population Information System</a></li>
+            <li><a href="#jonflix">JonFlix</a></li>
+          </ul>
+        </li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact" aria-current="page">Contact</a></li>
+      </ul>
+      </nav>
+    </header>
+
+    <main class="two">
+      <section>
+        <h1>Get in Touch</h1>
+        <p><a class="button" href="mailto:jonathanhendocontact@gmail.com"><img src="images/icons/email.svg" width="22" height="22" alt="">Send me an email</a></p>
+        <p><b>Email:</b><br><a href="mailto:jonathanhendocontact@gmail.com">jonathanhendocontact@gmail.com</a></p>
+        <p><b>LinkedIn:</b><br><a href="https://www.linkedin.com/in/jonnyhendo/">linkedin.com/in/jonnyhendo</a></p>
+        <p><b>GitHub:</b><br><a href="https://github.com/JONHENDO">github.com/JONHENDO</a></p>
+      </section>
+      <section>
+        <h2>See My Code</h2>
+        <p>The code for four of my projects is on GitHub:</p>
+        <p><a href="https://github.com/brannn27/BulletAnt">BulletAnt</a>, a team game in C++ and SFML<br>
+        <a href="https://github.com/JONHENDO/expansion">Going Through Life</a>, a team game jam in Godot<br>
+        <a href="https://github.com/JONHENDO/UpperThamesFish">Freshwater Fish App</a>, a web app in Flask and D3<br>
+        <a href="https://github.com/jalexisg/SE-Methods_Group-3">Population Information System</a>, a team project in Java and MySQL</p>
+      </section>
+    </main>
+
+    <footer>
+      <a href="mailto:jonathanhendocontact@gmail.com">jonathanhendocontact@gmail.com</a>
+      <a href="https://www.linkedin.com/in/jonnyhendo/">LinkedIn</a>
+      <a href="https://github.com/JONHENDO">GitHub</a>
+    </footer>
+  </template>
+<template id="page-escape-the-castle" data-theme-class="theme-escape-the-castle">
+
+    <!-- Menu -->
+    <header>
+      <a class="logo" href="#index" aria-label="Jonathan Henderson, home page">JH</a>
+      <nav>
+      <ul>
+        <li><a href="#games" aria-current="page">Games</a>
+          <ul>
+            <li><a href="#bulletant">BulletAnt</a></li>
+            <li><a href="#going-through-life">Going Through Life</a></li>
+            <li><a href="#escape-the-castle">Escape the Castle</a></li>
+            <li><a href="#text-dungeon">Dungeon</a></li>
+          </ul>
+        </li>
+        <li><a href="#projects">Projects</a>
+          <ul>
+            <li><a href="#freshwater-fish">Freshwater Fish App</a></li>
+            <li><a href="#population">Population Information System</a></li>
+            <li><a href="#jonflix">JonFlix</a></li>
+          </ul>
+        </li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      </nav>
+    </header>
+
+    <!-- Title -->
+    <section class="title">
+      <h1><span class="castle-name">Escape the <b>Castle</b></span></h1>
+    </section>
+
+    <main>
+      <!-- Project info -->
+      <dl class="facts">
+        <div><dt>By</dt><dd>Me</dd></div>
+        <div><dt>I did</dt><dd>All the art, animation and code</dd></div>
+        <div><dt>Using</dt><dd>Godot and GDScript</dd></div>
+      </dl>
+
+      <!-- Main picture or video -->
+      <section>
+        <h2 class="shout">Gameplay</h2>
+        <div class="feature">
+        <figure>
+          <video src="videos/dungeon.mp4" poster="videos/dungeon.jpg" width="1920" height="1034" autoplay muted loop playsinline controls aria-label="Gameplay clip of Escape the Castle"></video>
+          <figcaption>Collecting the key and going through the gate.</figcaption>
+        </figure>
+          <div>
+            <p>A point-and-click dungeon adventure, seen from above in an isometric style.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="split">
+        <div>
+          <h2>Camera system</h2>
+          <p>Each room has a trigger area, shown here in teal. When you walk into one, the camera moves to that room.</p>
+          <p>I can set the camera to stay inside a room, follow the player, or only follow them from side to side.</p>
+        </div>
+        <figure>
+          <img src="images/dungeon/room-camera.png" width="723" height="583" alt="The dungeon in the Godot editor, with teal collision areas laid over the rooms and corridors">
+          <figcaption>The level in the Godot editor.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Problems in development</h2>
+        <p>Some of the trigger areas overlap, so the camera could be told you had left a room when you were already in the next one. I fixed this by ignoring exit signals from any room except the current one.</p>
+        <pre class="gdscript" tabindex="0"><code><span class="keyword">func</span> <span class="new-function">on_room_exited</span><span class="symbol">(</span>room<span class="symbol">:</span> <span class="my-type">RoomTrigger</span><span class="symbol">)</span> <span class="symbol">-&gt;</span> <span class="basic-type">void</span><span class="symbol">:</span>
+	<span class="comment"># Ignore exits from other rooms</span>
+	<span class="flow">if</span> room <span class="symbol">!=</span> <span class="variable">current_room</span><span class="symbol">:</span>
+		<span class="flow">return</span></code></pre>
+      </section>
+
+      <section>
+        <h2>Art</h2>
+        <ul class="art">
+        <li><div class="sprite guy-idle"></div>Dungeon guy, idle</li>
+        <li><div class="sprite guy-walk"></div>Dungeon guy, walking</li>
+        <li><div class="sprite skeleton-idle"></div>Skeleton, idle</li>
+        <li><div class="sprite skeleton-walk"></div>Skeleton, walking</li>
+        <li><img class="pillar" src="images/dungeon/pillar.png" width="12" height="48" alt="">Pillar</li>
+        <li><img class="key" src="images/dungeon/key.png" width="5" height="13" alt="">Key</li>
+        </ul>
+      </section>
+
+    </main>
+
+    <footer>
+      <a href="mailto:jonathanhendocontact@gmail.com">jonathanhendocontact@gmail.com</a>
+      <a href="https://www.linkedin.com/in/jonnyhendo/">LinkedIn</a>
+      <a href="https://github.com/JONHENDO">GitHub</a>
+    </footer>
+  </template>
+<template id="page-freshwater-fish" data-theme-class="theme-freshwater-fish">
+
+    <!-- Menu -->
+    <header>
+      <a class="logo" href="#index" aria-label="Jonathan Henderson, home page">JH</a>
+      <nav>
+      <ul>
+        <li><a href="#games">Games</a>
+          <ul>
+            <li><a href="#bulletant">BulletAnt</a></li>
+            <li><a href="#going-through-life">Going Through Life</a></li>
+            <li><a href="#escape-the-castle">Escape the Castle</a></li>
+            <li><a href="#text-dungeon">Dungeon</a></li>
+          </ul>
+        </li>
+        <li><a href="#projects" aria-current="page">Projects</a>
+          <ul>
+            <li><a href="#freshwater-fish">Freshwater Fish App</a></li>
+            <li><a href="#population">Population Information System</a></li>
+            <li><a href="#jonflix">JonFlix</a></li>
+          </ul>
+        </li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      </nav>
+    </header>
+
+    <!-- Title -->
+    <section class="title">
+      <h1>Freshwater Fish App</h1>
+      <a class="button" href="https://github.com/JONHENDO/UpperThamesFish"><img src="images/icons/github.svg" width="22" height="22" alt="">See the code on GitHub</a>
+    </section>
+
+    <main>
+      <!-- Project info -->
+      <dl class="facts">
+        <div><dt>For</dt><dd>Advanced Web Technologies module, December 2026</dd></div>
+        <div><dt>Using</dt><dd>Python, Flask, D3.js and Bootstrap</dd></div>
+        <div><dt>Data</dt><dd>Environment Agency Ecology &amp; Fish Data Explorer</dd></div>
+      </dl>
+
+      <!-- Main picture or video -->
+      <section>
+        <h2 class="shout">Overview</h2>
+        <div class="feature">
+        <figure>
+          <video src="videos/freshwater-fish.mp4" poster="videos/freshwater-fish.jpg" width="1280" height="618" autoplay muted loop playsinline controls aria-label="Clip of the app, going from the home page to the map of survey stations"></video>
+          <figcaption>The home page and map.</figcaption>
+        </figure>
+          <div>
+            <p>A web app that maps and charts 25 years of fish surveys in the Upper Thames.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="split">
+        <div>
+          <h2>Map</h2>
+          <p>D3's map tools use latitude and longitude, but the survey data uses British National Grid.</p>
+          <p>I placed the points on a map image with two D3 linear scales, using the coordinates of the image's corners.</p>
+        </div>
+        <figure>
+          <img src="images/fish/map.jpg" width="1100" height="560" alt="Red points for survey stations along the rivers between Cirencester and Oxford">
+          <figcaption>Survey stations between Cirencester and Oxford.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Data processing</h2>
+        <p>The full dataset has about 370,000 rows. I wrote a Python script to keep the 2,875 rows for the Upper Thames and the six fields I needed. Flask sends them to the browser as JSON.</p>
+      </section>
+
+      <section>
+        <h2>Graphs</h2>
+        <div class="box graphs">
+        <figure>
+        <ul class="key">
+          <li style="--c: #4e79a7">Roach</li>
+          <li style="--c: #f28e2c">Bleak</li>
+          <li style="--c: #e15759">Chub</li>
+          <li style="--c: #76b7b2">Dace</li>
+          <li style="--c: #59a14f">Perch</li>
+        </ul>
+        <img src="images/fish/line-graph.png" width="990" height="595" alt="Line graph of fish counted each year from 2001 to 2025. Roach is usually highest and peaks at about 2,400 in 2018, with bleak close behind that year. All five species drop close to zero in 2012.">
+        <figcaption>The five most counted species each year. I have no surveys for 2020 and 2021.</figcaption>
+        </figure>
+        <figure>
+        <img src="images/fish/bar-graph.png" width="616" height="330" alt="Bar graph of the 12 most counted species. Roach is first with 21,272, followed by bleak, chub, dace, perch, gudgeon, brown or sea trout, pike, common bream, barbel, grayling and tench.">
+        <figcaption>The 12 most counted species. Roach is the highest with 21,272, about a third of all the fish.</figcaption>
+        </figure>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <a href="mailto:jonathanhendocontact@gmail.com">jonathanhendocontact@gmail.com</a>
+      <a href="https://www.linkedin.com/in/jonnyhendo/">LinkedIn</a>
+      <a href="https://github.com/JONHENDO">GitHub</a>
+    </footer>
+  </template>
+<template id="page-games" data-theme-class="">
+
+    <!-- Menu -->
+    <header>
+      <a class="logo" href="#index" aria-label="Jonathan Henderson, home page">JH</a>
+      <nav>
+      <ul>
+        <li><a href="#games" aria-current="page">Games</a>
+          <ul>
+            <li><a href="#bulletant">BulletAnt</a></li>
+            <li><a href="#going-through-life">Going Through Life</a></li>
+            <li><a href="#escape-the-castle">Escape the Castle</a></li>
+            <li><a href="#text-dungeon">Dungeon</a></li>
+          </ul>
+        </li>
+        <li><a href="#projects">Projects</a>
+          <ul>
+            <li><a href="#freshwater-fish">Freshwater Fish App</a></li>
+            <li><a href="#population">Population Information System</a></li>
+            <li><a href="#jonflix">JonFlix</a></li>
+          </ul>
+        </li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h1 class="hidden">Games</h1>
+      <!-- Game links -->
+      <div class="logos">
+        <a href="#escape-the-castle">
+          <span class="lettering"><span class="castle-name">Escape the <b>Castle</b></span></span>
+          <p><i>Escape the Castle</i> is a point-and-click dungeon adventure in Godot. I made all the art, animation and code.</p>
+        </a>
+        <a href="#bulletant">
+          <span class="lettering"><img src="images/bulletant/logo.png" width="796" height="140" alt="Bullet Ant"></span>
+          <p><i>BulletAnt</i> is a top-down dungeon crawler full of bullets and spiders. I made it in a team of three, in C++ and SFML.</p>
+        </a>
+        <a href="#going-through-life">
+          <span class="lettering"><img class="pixels" src="images/life-sign.png" width="156" height="51" alt="Going Through Life!"></span>
+          <p><i>Going Through Life</i> is a game jam platformer about growing up, set in a world of toys. I made it in a team of three, in Godot.</p>
+        </a>
+        <a href="#text-dungeon">
+          <span class="lettering"><img class="pixels" src="images/text-dungeon/title.png" width="479" height="152" alt="Dungeon"></span>
+          <p><i>Dungeon</i> is a text adventure in Python, inspired by Zork. Read the clues, pick a door and find the key.</p>
+        </a>
+      </div>
+    </main>
+
+    <footer>
+      <a href="mailto:jonathanhendocontact@gmail.com">jonathanhendocontact@gmail.com</a>
+      <a href="https://www.linkedin.com/in/jonnyhendo/">LinkedIn</a>
+      <a href="https://github.com/JONHENDO">GitHub</a>
+    </footer>
+  </template>
+<template id="page-going-through-life" data-theme-class="theme-going-through-life">
+
+    <!-- Menu -->
+    <header>
+      <a class="logo" href="#index" aria-label="Jonathan Henderson, home page">JH</a>
+      <nav>
+      <ul>
+        <li><a href="#games" aria-current="page">Games</a>
+          <ul>
+            <li><a href="#bulletant">BulletAnt</a></li>
+            <li><a href="#going-through-life">Going Through Life</a></li>
+            <li><a href="#escape-the-castle">Escape the Castle</a></li>
+            <li><a href="#text-dungeon">Dungeon</a></li>
+          </ul>
+        </li>
+        <li><a href="#projects">Projects</a>
+          <ul>
+            <li><a href="#freshwater-fish">Freshwater Fish App</a></li>
+            <li><a href="#population">Population Information System</a></li>
+            <li><a href="#jonflix">JonFlix</a></li>
+          </ul>
+        </li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      </nav>
+    </header>
+
+    <!-- Title -->
+    <section class="title">
+      <h1><img class="pixels" src="images/life-sign.png" width="156" height="51" alt="Going Through Life!"></h1>
+      <a class="button" href="https://github.com/JONHENDO/expansion"><img src="images/icons/github.svg" width="22" height="22" alt="">See the code on GitHub</a>
+    </section>
+
+    <main>
+      <!-- Project info -->
+      <dl class="facts">
+        <div><dt>For</dt><dd>A game jam on the theme of expansion, May 2026</dd></div>
+        <div><dt>I did</dt><dd>The animation, tileset, menu, music and attack script</dd></div>
+        <div><dt>Using</dt><dd>Godot</dd></div>
+      </dl>
+
+      <!-- Main picture or video -->
+      <section>
+        <h2 class="shout">Gameplay</h2>
+        <div class="feature">
+        <figure>
+          <video src="videos/going-through-life.mp4" poster="videos/going-through-life.jpg" width="1920" height="1034" autoplay muted loop playsinline controls aria-label="Gameplay clip of Going Through Life"></video>
+          <figcaption>The kid stage.</figcaption>
+        </figure>
+          <div>
+            <p>A platformer where the character gets older as he goes through life. We finished the kid stage.</p>
+            <p>I made it alongside two teammates, as team Cool Bottle Dog.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="split">
+        <div>
+          <h2>What I did</h2>
+          <ul>
+            <li>Run, jump and attack animations</li>
+            <li>The script that plays the attack</li>
+            <li>The tileset and level decoration</li>
+            <li>A smoother camera</li>
+            <li>The title screen, logo and music</li>
+          </ul>
+        </div>
+        <figure>
+          <img src="images/menu.png" width="256" height="144" alt="The title screen, with start and quit buttons on yellow signs against a blue sky">
+          <figcaption>The title screen.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Problems in development</h2>
+        <p>When I added my tileset, I had to split the level across several tilemap layers, and that broke the collision. I lined the terrain layer's grid back up with the rest of the level and gave that layer its collision again.</p>
+      </section>
+
+      <section>
+        <h2>Art</h2>
+        <ul class="art">
+        <li><div class="sprite boy"></div>Jump, 5 frames</li>
+        <li><div class="sprite bear"></div>Teddy bear, 4 frames</li>
+        <li><div class="sprite flag"></div>Checkpoint flag, 4 frames</li>
+        <li><img src="images/balls.png" width="60" height="58" alt="">Toy balls</li>
+        </ul>
+      </section>
+
+    </main>
+
+    <footer>
+      <a href="mailto:jonathanhendocontact@gmail.com">jonathanhendocontact@gmail.com</a>
+      <a href="https://www.linkedin.com/in/jonnyhendo/">LinkedIn</a>
+      <a href="https://github.com/JONHENDO">GitHub</a>
+    </footer>
+  </template>
+<template id="page-index" data-theme-class="">
+
+    <!-- Menu -->
+    <header>
+      <a class="logo" href="#index" aria-label="Jonathan Henderson, home page">JH</a>
+      <nav>
+      <ul>
+        <li><a href="#games">Games</a>
+          <ul>
+            <li><a href="#bulletant">BulletAnt</a></li>
+            <li><a href="#going-through-life">Going Through Life</a></li>
+            <li><a href="#escape-the-castle">Escape the Castle</a></li>
+            <li><a href="#text-dungeon">Dungeon</a></li>
+          </ul>
+        </li>
+        <li><a href="#projects">Projects</a>
+          <ul>
+            <li><a href="#freshwater-fish">Freshwater Fish App</a></li>
+            <li><a href="#population">Population Information System</a></li>
+            <li><a href="#jonflix">JonFlix</a></li>
+          </ul>
+        </li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      </nav>
+    </header>
+
+    <!-- Name and intro -->
     <section class="hello">
       <h1>Jonathan <b>Henderson</b></h1>
       <p>I'm a third year Computing BEng student at Edinburgh Napier, with a passion for making games and websites.</p>
     </section>
 
     <main>
-      <!-- To add a project, copy a whole <a> and change its link, picture and words -->
+      <!-- Copy one of these links to add a project -->
       <section>
         <h2 class="middle">Games</h2>
         <div class="tiles pairs">
-        <a href="bulletant.html">
+        <a href="#bulletant">
           <div class="pic room"><img src="images/bulletant/spider-green.png" style="--w: 14" alt=""><img src="images/bulletant/spider-blue.png" style="--w: 26" alt=""></div>
           <b>BulletAnt</b>
           <span>Team game in C++ and SFML</span>
         </a>
-        <a href="going-through-life.html">
+        <a href="#going-through-life">
           <div class="pic "><img src="videos/going-through-life.jpg" alt=""></div>
           <b>Going Through Life</b>
           <span>Team game jam in Godot</span>
         </a>
-        <a href="escape-the-castle.html">
+        <a href="#escape-the-castle">
           <div class="pic name"><span class="castle-name">Escape the <b>Castle</b></span></div>
           <b>Escape the Castle</b>
           <span>Solo game in Godot</span>
         </a>
-        <a href="text-dungeon.html">
+        <a href="#text-dungeon">
           <div class="pic dungeon"><img src="images/text-dungeon/title.png" alt=""></div>
           <b>Dungeon</b>
           <span>Text adventure in Python</span>
@@ -74,18 +681,18 @@
       <section>
         <h2 class="middle">Websites and Software</h2>
         <div class="tiles">
-        <a href="freshwater-fish.html">
-          <div class="pic "><img src="images/fish/map.jpg" alt=""></div>
+        <a href="#freshwater-fish">
+          <div class="pic "><img src="images/cards/fish.jpg" alt=""></div>
           <b>Freshwater Fish App</b>
           <span>Web app in Flask and D3</span>
         </a>
-        <a href="population.html">
-          <div class="pic numbers"><div>China <span>1,277,558,000</span></div><div>India <span>1,013,662,000</span></div><div>United States <span>278,357,000</span></div><div>Indonesia <span>212,107,000</span></div><div>Brazil <span>170,115,000</span></div></div>
+        <a href="#population">
+          <div class="pic "><img src="images/cards/crowd.jpg" alt=""></div>
           <b>Population Information System</b>
           <span>Team project in Java and MySQL</span>
         </a>
-        <a href="jonflix.html">
-          <div class="pic "><img src="images/jonflix/home.jpg" alt=""></div>
+        <a href="#jonflix">
+          <div class="pic "><img src="images/cards/cinema.jpg" alt=""></div>
           <b>JonFlix</b>
           <span>Movie app in React</span>
         </a>
@@ -98,5 +705,363 @@
       <a href="https://www.linkedin.com/in/jonnyhendo/">LinkedIn</a>
       <a href="https://github.com/JONHENDO">GitHub</a>
     </footer>
-  </body>
+  </template>
+<template id="page-jonflix" data-theme-class="theme-jonflix">
+
+    <!-- Menu -->
+    <header>
+      <a class="logo" href="#index" aria-label="Jonathan Henderson, home page">JH</a>
+      <nav>
+      <ul>
+        <li><a href="#games">Games</a>
+          <ul>
+            <li><a href="#bulletant">BulletAnt</a></li>
+            <li><a href="#going-through-life">Going Through Life</a></li>
+            <li><a href="#escape-the-castle">Escape the Castle</a></li>
+            <li><a href="#text-dungeon">Dungeon</a></li>
+          </ul>
+        </li>
+        <li><a href="#projects" aria-current="page">Projects</a>
+          <ul>
+            <li><a href="#freshwater-fish">Freshwater Fish App</a></li>
+            <li><a href="#population">Population Information System</a></li>
+            <li><a href="#jonflix">JonFlix</a></li>
+          </ul>
+        </li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      </nav>
+    </header>
+
+    <!-- Title -->
+    <section class="title">
+      <h1>JonFlix</h1>
+    </section>
+
+    <main>
+      <!-- Project info -->
+      <dl class="facts">
+        <div><dt>Using</dt><dd>React, React Router and Vite</dd></div>
+        <div><dt>Data</dt><dd>The TMDB API</dd></div>
+      </dl>
+
+      <!-- Main picture or video -->
+      <section>
+        <h2 class="shout">Overview</h2>
+        <div class="feature">
+        <figure>
+          <img src="images/jonflix/home.jpg" width="1270" height="630" alt="The JonFlix home page. A search bar sits above a dark grid of movie posters, and each poster has a gold rating in the corner with the title and year underneath.">
+          <figcaption>The home page.</figcaption>
+        </figure>
+          <div>
+            <p>A movie app like Netflix. I made it to learn React, starting with a YouTube guide.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="split">
+        <div>
+          <h2>Features</h2>
+          <ul>
+            <li>Browse movies with their posters, years and ratings</li>
+            <li>Search for a movie</li>
+            <li>Open a page for each movie</li>
+            <li>Save movies to your favourites</li>
+          </ul>
+        </div>
+        <figure>
+          <img src="images/jonflix/posters.jpg" width="845" height="275" alt="Four movie posters, each with a gold rating in the corner">
+          <figcaption>Movie cards on the home page.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Favourites button</h2>
+        <p>The heart sits on top of the movie card, which is also clickable. I used stopPropagation so that clicking the heart doesn't open the movie's page.</p>
+        <pre tabindex="0"><code><span class="keyword">const</span> {isFavourite, addToFavourites, removeFromFavourites} = <span class="function">useMovieContext</span>()
+<span class="keyword">const</span> favourite = <span class="function">isFavourite</span>(movie.id)
+
+<span class="keyword">function</span> <span class="function">onFavouriteClick</span>(e) {
+    e.<span class="function">stopPropagation</span>();
+    e.<span class="function">preventDefault</span>();
+    <span class="keyword">if</span> (favourite) <span class="function">removeFromFavourites</span>(movie.id);
+    <span class="keyword">else</span> <span class="function">addToFavourites</span>(movie);
+}</code></pre>
+      </section>
+
+      <section>
+        <h2>Ratings</h2>
+        <p>I styled the movie ratings as gold circles in CSS.</p>
+        <ul class="art">
+          <li><span class="user-rating">7.3</span>Karate Kid: Legends</li>
+          <li><span class="user-rating">7.4</span>Superman</li>
+          <li><span class="user-rating">5.6</span>Almost Cops</li>
+          <li><span class="user-rating">7.5</span>Ballerina</li>
+        </ul>
+      </section>
+
+      <small>This product uses the TMDB API but is not endorsed or certified by TMDB.</small>
+    </main>
+
+    <footer>
+      <a href="mailto:jonathanhendocontact@gmail.com">jonathanhendocontact@gmail.com</a>
+      <a href="https://www.linkedin.com/in/jonnyhendo/">LinkedIn</a>
+      <a href="https://github.com/JONHENDO">GitHub</a>
+    </footer>
+  </template>
+<template id="page-population" data-theme-class="theme-population">
+
+    <!-- Menu -->
+    <header>
+      <a class="logo" href="#index" aria-label="Jonathan Henderson, home page">JH</a>
+      <nav>
+      <ul>
+        <li><a href="#games">Games</a>
+          <ul>
+            <li><a href="#bulletant">BulletAnt</a></li>
+            <li><a href="#going-through-life">Going Through Life</a></li>
+            <li><a href="#escape-the-castle">Escape the Castle</a></li>
+            <li><a href="#text-dungeon">Dungeon</a></li>
+          </ul>
+        </li>
+        <li><a href="#projects" aria-current="page">Projects</a>
+          <ul>
+            <li><a href="#freshwater-fish">Freshwater Fish App</a></li>
+            <li><a href="#population">Population Information System</a></li>
+            <li><a href="#jonflix">JonFlix</a></li>
+          </ul>
+        </li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      </nav>
+    </header>
+
+    <!-- Title -->
+    <section class="title">
+      <h1>Population Information System</h1>
+      <a class="button" href="https://github.com/jalexisg/SE-Methods_Group-3"><img src="images/icons/github.svg" width="22" height="22" alt="">See the code on GitHub</a>
+    </section>
+
+    <main>
+      <!-- Project info -->
+      <dl class="facts">
+        <div><dt>For</dt><dd>Software Engineering Methods module</dd></div>
+        <div><dt>I did</dt><dd>Five reports, two JUnit tests and the Maven setup</dd></div>
+        <div><dt>Using</dt><dd>Java, MySQL, Maven and Docker</dd></div>
+      </dl>
+
+      <!-- Main picture or video -->
+      <section>
+        <h2 class="shout">Overview</h2>
+        <p>A Java program that makes population reports for 239 countries and 4,079 cities.</p>
+        <p>I made it alongside three teammates.</p>
+      </section>
+
+      <section>
+        <h2>Urban and rural query</h2>
+        <p>I made a query that joins the table of countries and the table of cities. It takes the people living in cities away from the country's total to get the rural population.</p>
+        <pre tabindex="0"><code><b>SELECT</b> country.Code, country.Name <b>AS</b> Country, country.Population <b>AS</b> TotalPopulation,
+       <b>SUM</b>(city.Population) <b>AS</b> UrbanPopulation,
+       (country.Population - <b>SUM</b>(city.Population)) <b>AS</b> RuralPopulation
+<b>FROM</b> country <b>LEFT JOIN</b> city <b>ON</b> country.Code = city.CountryCode
+<b>WHERE</b> country.Population &gt; 0
+<b>GROUP BY</b> country.Code, country.Name, country.Population
+<b>ORDER BY</b> country.Population <b>DESC</b></code></pre>
+      </section>
+
+      <section>
+        <h2>Problems in development</h2>
+        <p>The program couldn't connect to the database on my computer. It was looking on port 3306 and my database was on 33061, so I changed the port number.</p>
+      </section>
+
+      <section>
+        <h2>Reports I made</h2>
+        <ol>
+          <li>Top countries in a continent</li>
+          <li>Top countries in a region</li>
+          <li>Biggest cities in a continent</li>
+          <li>Biggest cities in a district</li>
+          <li>Urban and rural population</li>
+        </ol>
+      </section>
+
+    </main>
+
+    <footer>
+      <a href="mailto:jonathanhendocontact@gmail.com">jonathanhendocontact@gmail.com</a>
+      <a href="https://www.linkedin.com/in/jonnyhendo/">LinkedIn</a>
+      <a href="https://github.com/JONHENDO">GitHub</a>
+    </footer>
+  </template>
+<template id="page-projects" data-theme-class="">
+
+    <!-- Menu -->
+    <header>
+      <a class="logo" href="#index" aria-label="Jonathan Henderson, home page">JH</a>
+      <nav>
+      <ul>
+        <li><a href="#games">Games</a>
+          <ul>
+            <li><a href="#bulletant">BulletAnt</a></li>
+            <li><a href="#going-through-life">Going Through Life</a></li>
+            <li><a href="#escape-the-castle">Escape the Castle</a></li>
+            <li><a href="#text-dungeon">Dungeon</a></li>
+          </ul>
+        </li>
+        <li><a href="#projects" aria-current="page">Projects</a>
+          <ul>
+            <li><a href="#freshwater-fish">Freshwater Fish App</a></li>
+            <li><a href="#population">Population Information System</a></li>
+            <li><a href="#jonflix">JonFlix</a></li>
+          </ul>
+        </li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h1 class="hidden">Websites and Software</h1>
+      <!-- Project links -->
+      <div class="logos threes">
+        <a href="#freshwater-fish">
+          <div class="pic "><img src="images/cards/fish.jpg" alt=""></div>
+          <p>The <i>Freshwater Fish App</i> is a web app that maps and charts 25 years of fish surveys in the Upper Thames. Made with Flask and D3.</p>
+        </a>
+        <a href="#population">
+          <div class="pic "><img src="images/cards/crowd.jpg" alt=""></div>
+          <p>The <i>Population Information System</i> is a program that turns a world database into population reports. A team project in Java and MySQL.</p>
+        </a>
+        <a href="#jonflix">
+          <div class="pic "><img src="images/cards/cinema.jpg" alt=""></div>
+          <p><i>JonFlix</i> is a movie app like Netflix, with search and favourites. I made it to teach myself React.</p>
+        </a>
+      </div>
+    </main>
+
+    <footer>
+      <a href="mailto:jonathanhendocontact@gmail.com">jonathanhendocontact@gmail.com</a>
+      <a href="https://www.linkedin.com/in/jonnyhendo/">LinkedIn</a>
+      <a href="https://github.com/JONHENDO">GitHub</a>
+    </footer>
+  </template>
+<template id="page-text-dungeon" data-theme-class="theme-text-dungeon">
+
+    <!-- Menu -->
+    <header>
+      <a class="logo" href="#index" aria-label="Jonathan Henderson, home page">JH</a>
+      <nav>
+      <ul>
+        <li><a href="#games" aria-current="page">Games</a>
+          <ul>
+            <li><a href="#bulletant">BulletAnt</a></li>
+            <li><a href="#going-through-life">Going Through Life</a></li>
+            <li><a href="#escape-the-castle">Escape the Castle</a></li>
+            <li><a href="#text-dungeon">Dungeon</a></li>
+          </ul>
+        </li>
+        <li><a href="#projects">Projects</a>
+          <ul>
+            <li><a href="#freshwater-fish">Freshwater Fish App</a></li>
+            <li><a href="#population">Population Information System</a></li>
+            <li><a href="#jonflix">JonFlix</a></li>
+          </ul>
+        </li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      </nav>
+    </header>
+
+    <!-- Title -->
+    <section class="title">
+      <h1><img class="pixels" src="images/text-dungeon/title.png" width="479" height="152" alt="Dungeon"></h1>
+    </section>
+
+    <main>
+      <!-- Project info -->
+      <dl class="facts">
+        <div><dt>For</dt><dd>Algorithms and data structures coursework</dd></div>
+        <div><dt>Using</dt><dd>Python, with pygame for sound</dd></div>
+        <div><dt>Data structures</dt><dd>Adjacency matrix, dictionary and set</dd></div>
+      </dl>
+
+      <!-- Main picture or video -->
+      <section>
+        <h2 class="shout">Gameplay</h2>
+        <div class="feature">
+        <figure>
+          <video src="videos/text-dungeon.mp4" poster="videos/text-dungeon.jpg" width="1410" height="762" autoplay muted loop playsinline controls aria-label="A full playthrough of Dungeon on easy"></video>
+          <figcaption>A full run on Easy.</figcaption>
+        </figure>
+          <div>
+            <p>A text adventure in Python, inspired by Zork. You read the clues on each door, find the key and reach the exit.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="split">
+        <div>
+          <h2>Map structure</h2>
+          <p>The map is stored as an adjacency matrix. Each row is a room, and a 1 marks the room it leads to.</p>
+          <p>The rooms and traps are random, but there is always a path to the exit and the key is never in a room with a trap.</p>
+        </div>
+        <figure>
+          <pre class="matrix">    0  1  2  3  4
+  ---------------
+R0  | 0 1 0 0 0
+R1  | 0 0 1 0 0
+R2  | 0 0 0 1 0
+R3  | 0 0 0 0 1
+EXIT| 0 0 0 0 0</pre>
+          <figcaption>The map for a five-room dungeon.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Finding the next room</h2>
+        <p>These methods read a room's row in the matrix and leave out rooms you've already visited.</p>
+        <pre class="python" tabindex="0"><code><span class="keyword">def</span> <span class="function">exits</span>(<span class="keyword">self</span>, <span class="variable">i</span>):
+    <span class="comment"># rooms you can reach from room i</span>
+    <span class="flow">return</span> [<span class="variable">j</span> <span class="flow">for</span> <span class="variable">j</span> <span class="keyword">in</span> <span class="function">range</span>(<span class="keyword">self</span>.<span class="variable">n</span>) <span class="flow">if</span> <span class="keyword">self</span>.<span class="variable">matrix</span>[<span class="variable">i</span>][<span class="variable">j</span>]]
+
+<span class="keyword">def</span> <span class="function">next_rooms</span>(<span class="keyword">self</span>, <span class="variable">dungeon</span>):
+    <span class="comment"># rooms you haven't visited yet</span>
+    <span class="flow">return</span> [<span class="variable">r</span> <span class="flow">for</span> <span class="variable">r</span> <span class="keyword">in</span> <span class="variable">dungeon</span>.<span class="function">exits</span>(<span class="keyword">self</span>.<span class="variable">room</span>) <span class="flow">if</span> <span class="variable">r</span> <span class="keyword">not</span> <span class="keyword">in</span> <span class="keyword">self</span>.<span class="variable">visited</span>]</code></pre>
+      </section>
+
+      <section>
+        <h2>Music</h2>
+        <p>I made this track in BeepBox as a placeholder. The final version uses a track from The Legend of Zelda.</p>
+        <div class="box"><audio src="audio/text-dungeon.mp3" controls loop preload="none"></audio></div>
+      </section>
+
+    </main>
+
+    <footer>
+      <a href="mailto:jonathanhendocontact@gmail.com">jonathanhendocontact@gmail.com</a>
+      <a href="https://www.linkedin.com/in/jonnyhendo/">LinkedIn</a>
+      <a href="https://github.com/JONHENDO">GitHub</a>
+    </footer>
+  </template>
+<script>
+{
+  // Preview only: shows one page of the site at a time. The real site uses separate files.
+  const view = document.getElementById("view");
+  const show = () => {
+    const page = document.getElementById("page-" + (location.hash.slice(1) || "index")) || document.getElementById("page-index");
+    document.body.removeAttribute("class");
+    if (page.dataset.themeClass) document.body.className = page.dataset.themeClass;
+    view.replaceChildren(page.content.cloneNode(true));
+    for (const v of view.querySelectorAll("video")) { v.muted = true; v.play().catch(() => {}); }
+    scrollTo(0, 0);
+  };
+  addEventListener("hashchange", show);
+  show();
+}
+</script>
+</body>
 </html>

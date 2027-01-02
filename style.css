@@ -1,28 +1,27 @@
-/* COLOURS
-   The menu, the home page and the other main pages are light blue. */
+/* Colours */
 :root {
   color-scheme: dark;
   --site: #8fd0ff;
   --site-line: #4f7088;
-  --gap: max(5vw, 20px);   /* space at the left and right edges */
+  --gap: max(5vw, 20px);   /* space at the sides */
 }
 body {
-  --main: var(--site);     /* titles and headings */
-  --text: #aedbf7;         /* paler, so long bits of writing are easy to read */
+  --main: var(--site);     /* headings */
+  --text: #aedbf7;         /* normal text */
   --quiet: #7fadca;        /* links and captions */
   --line: var(--site-line);
 }
 
-/* Each project has its own colour. Change one here and its page changes. */
-.theme-bulletant          { --main: #ff3b3b; }   /* the red of its logo */
-.theme-going-through-life { --main: #f7d154; }   /* the yellow sign */
-.theme-escape-the-castle  { --main: #c4a8ff; }   /* light purple */
-.theme-text-dungeon       { --main: #f0f0f0; }   /* white, like the game's text */
-.theme-freshwater-fish    { --main: #5fd0ca; }   /* river teal */
-.theme-population         { --main: #8bd672; }   /* leaf green */
-.theme-jonflix            { --main: #ff6b70; }   /* the red in the app */
+/* Main colour for each project page */
+.theme-bulletant          { --main: #ff3b3b; }
+.theme-going-through-life { --main: #f7d154; }
+.theme-escape-the-castle  { --main: #c4a8ff; }
+.theme-text-dungeon       { --main: #f0f0f0; }
+.theme-freshwater-fish    { --main: #5fd0ca; }
+.theme-population         { --main: #ffad70; }
+.theme-jonflix            { --main: #ff6b70; }
 
-/* On a project page, every other colour is mixed from its main one */
+/* Other project page colours, mixed from the main one */
 body[class] {
   --text: color-mix(in oklab, var(--main), #ececec 62%);
   --quiet: color-mix(in oklab, var(--main), #8f8f8f 50%);
@@ -44,22 +43,22 @@ img, video { display: block; max-width: 100%; height: auto; }
 small, figcaption { display: block; margin-top: 10px; color: var(--quiet); font-size: 14px; }
 .shout { margin-bottom: 22px; text-transform: uppercase; }
 .middle { margin-bottom: 32px; text-align: center; }
-.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* only read out by screen readers */
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* for screen readers */
 
-/* Buttons and skills: an outline the colour of the text, with round ends and an icon inside */
+/* Buttons and skills */
 .button, .skills li { display: inline-flex; align-items: center; gap: 12px; padding: 9px 22px 9px 16px; border: 1px solid; border-radius: 99px; color: white; font-weight: 300; font-size: 16px; line-height: 1.4; text-decoration: none; }
 .title .button { margin-top: 20px; }
 
-/* THE HOVER EFFECT, the same on every card and logo: a light blue outline and slightly bigger */
+/* Hover effect for cards and logos */
 .pic, .lettering { outline: 2px solid transparent; outline-offset: -1px; transition: transform 0.2s, outline-color 0.2s; }
 a:hover > .pic, a:hover > .lettering,
-a:focus-visible > .pic, a:focus-visible > .lettering { transform: scale(1.03); outline-color: var(--site); }
+a:focus-visible > .pic, a:focus-visible > .lettering { transform: scale(1.015); outline-color: var(--site); }
 
-/* The buttons just underline their text */
+/* Hover effect for buttons */
 .button:hover { color: white; text-decoration: underline; text-decoration-thickness: 1px; }
 
 
-/* THE MENU */
+/* Menu */
 header { display: grid; justify-items: center; gap: 6px; padding: 20px var(--gap) 14px; }
 .logo { display: flex; align-items: center; color: var(--site); font: 700 36px/1 Montserrat, Verdana, sans-serif; letter-spacing: -0.02em; text-decoration: none; }
 .logo:hover { color: var(--site); }
@@ -68,10 +67,10 @@ nav > ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 6px; 
 nav li { position: relative; }
 nav a { display: block; padding: 14px 4px 10px; color: var(--site); font: 600 13px/1.2 Montserrat, Verdana, sans-serif; letter-spacing: 0.02em; text-transform: uppercase; text-decoration: none; }
 nav > ul > li > a { background: linear-gradient(var(--site-line), var(--site-line)) bottom 4px left 0 / 0 1px no-repeat; }
-nav a[aria-current] { background-size: 100% 1px; }   /* a line under the page you're on */
+nav a[aria-current] { background-size: 100% 1px; }   /* current page */
 nav a:hover { color: white; }
 
-/* The drop-down lists. They stay hidden until you hover over the link, or reach it with the Tab key. */
+/* Drop-down menus, hidden until you hover */
 nav li ul { position: absolute; z-index: 5; top: 100%; left: -6px; width: 214px; padding: 6px 14px; background: black; border: 1px solid var(--site-line); visibility: hidden; opacity: 0; transition: opacity 0.2s; }
 nav li ul a { padding: 9px 0 7px; }
 @media (hover: hover) {
@@ -79,28 +78,25 @@ nav li ul a { padding: 9px 0 7px; }
 }
 
 
-/* THE TOP OF THE HOME PAGE */
+/* Top of the home page */
 .hello { display: grid; gap: 24px; padding-block: 44px 20px; }
 .hello h1 { font: 700 clamp(30px, 4.9vw, 68px)/1.05 Montserrat, Verdana, sans-serif; text-transform: uppercase; letter-spacing: 0; }
 .hello h1 b { display: block; font-size: 1.36em; letter-spacing: 0; }
 .hello p { margin: 0; max-width: 34ch; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.6; }
 
 
-/* THE TITLE on each project page */
+/* Project page titles */
 .hello, .title, main, footer { max-width: 1400px; margin: 0 auto; padding-inline: var(--gap); }
 .title { padding-top: 40px; }
 .title h1 { color: var(--main); font: 700 clamp(30px, 3.3vw, 46px)/1.15 Montserrat, Verdana, sans-serif; text-transform: uppercase; letter-spacing: 0; text-wrap: balance; }
 
 .room img { width: calc(var(--w, 5) * var(--pixel)); height: auto; image-rendering: pixelated; }
 .room { background: url(images/bulletant/room.png) center / auto 100% repeat-x; }
-.numbers { display: flex; flex-direction: column; justify-content: center; font-variant-numeric: tabular-nums; }
-.numbers div { display: flex; justify-content: space-between; gap: 12px; width: 100%; padding: 4px 24px; border-top: 1px solid #333; }
-.numbers div:first-child { border: 0; }
 
 
-/* LAYOUT */
+/* Layout */
 main { display: grid; gap: 72px; padding-block: 52px 90px; }
-.facts + section { margin-top: -32px; }   /* sits closer to the facts above it */
+.facts + section { margin-top: -32px; }
 .feature, .split, .two { display: grid; gap: 30px; }
 .feature > div > p:first-child, .split > div > p:first-child { margin-top: 0; }
 .feature video, figure > img, figure > video { width: 100%; }
@@ -110,12 +106,12 @@ figure { margin: 0; }
 .note { max-width: none; margin: 0; color: var(--quiet); }
 audio { display: block; width: 100%; max-width: 520px; margin-top: 20px; }
 
-/* The quick facts on each project */
+/* Project info */
 .facts { display: grid; gap: 14px 40px; margin: 0; padding-bottom: 26px; border-bottom: 1px solid #333; line-height: 1.55; }
 .facts dt { font-weight: 700; }
 .facts dd { margin: 0; }
 
-/* The name of Escape the Castle, in a pixel font */
+/* Escape the Castle title */
 .castle-name { display: block; color: #c4a8ff; font: 400 30px/0.8 "Jacquard 24", serif; letter-spacing: 0; text-transform: none; text-align: center; }
 .castle-name b { display: block; font-size: 2.9em; font-weight: 400; }
 .title .castle-name { width: fit-content; font-size: clamp(30px, 3vw, 42px); }
@@ -124,7 +120,7 @@ audio { display: block; width: 100%; max-width: 520px; margin-top: 20px; }
 .pixels { image-rendering: pixelated; }
 .lettering { display: block; text-decoration: none; }
 
-/* THE GAMES AND PROJECTS PAGES: logos with words under them */
+/* Games and projects pages */
 .logos { display: grid; gap: 56px 32px; }
 .logos a { color: var(--text); font-weight: 700; text-decoration: none; }
 .logos .lettering { display: grid; place-items: center; height: 214px; }
@@ -133,10 +129,8 @@ audio { display: block; width: 100%; max-width: 520px; margin-top: 20px; }
 .logos p { margin: 0; }
 .logos .lettering + p { margin-top: 16px; }
 .threes .pic { margin-bottom: 22px; }
-.threes .numbers { font-weight: 400; }
 
-/* SMALL PICTURES that link to projects.
-   1cqw is 1% of the picture's width, so what's inside grows and shrinks with it. */
+/* Project cards (1cqw is 1% of the card's width) */
 .pic { --pixel: 1cqw; container-type: inline-size; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid #2c2c2c; }
 .pic.room { display: flex; align-items: center; justify-content: space-evenly; }
 .pic > img { width: 100%; height: 100%; object-fit: cover; }
@@ -144,30 +138,29 @@ audio { display: block; width: 100%; max-width: 520px; margin-top: 20px; }
 .pic.dungeon > img { padding: 0 12%; object-fit: contain; image-rendering: pixelated; }
 .pic.name { display: grid; place-items: center; }
 .pic .castle-name { font-size: 12cqw; }
-.pic.numbers div { padding: 1.1cqw 6cqw; font-size: max(4.4cqw, 11px); line-height: 1.6; white-space: nowrap; }
 .tiles { display: grid; gap: 36px 30px; }
 .tiles a { display: block; color: var(--text); text-decoration: none; }
 .tiles a > b { display: block; margin-top: 12px; color: var(--site); }
 .tiles > a > span { color: var(--quiet); font-size: 15px; }
 
-/* THE SKILLS, in four groups. They share the button style above, a little smaller */
+/* Skills */
 .skills { display: grid; gap: 26px; margin-top: 18px; }
 .skills ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 0; padding: 0; list-style: none; }
-.skills li { gap: 9px; padding: 5px 16px 5px 12px; font-size: 15px; font-weight: 400; }   /* each colour is set in about.html */
+.skills li { gap: 9px; padding: 5px 16px 5px 12px; font-size: 15px; font-weight: 400; }
 
-/* THE LINE GRAPH'S KEY, AND THE POPULATION REPORT */
+/* Line graph key */
 .key { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0; padding: 14px 20px; list-style: none; background: white; color: black; }
 .key li::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 50%; background: var(--c); }
-/* The report looks like old striped printer paper: light and dark green rows, one after the other */
+/* Population report */
 .report { overflow-x: auto; }
 .report table { width: 100%; border-collapse: collapse; white-space: nowrap; font: 16px/1.4 Consolas, Menlo, monospace; }
 .report th, .report td { padding: 12px 18px; text-align: right; }
 .report th:first-child, .report td:first-child { text-align: left; }
 .report th { background: black; color: var(--main); border-bottom: 2px solid var(--main); }
-.report tr { background: #a5d996; color: #0d240c; }                     /* light rows */
-.report tr:nth-child(even) { background: #4a744a; color: #ffffff; }     /* dark rows */
+.report tr { background: #f5c9a2; color: #2b1606; }                     /* light rows */
+.report tr:nth-child(even) { background: #8a5f42; color: #ffffff; }     /* dark rows */
 
-/* CODE: long lines scroll sideways inside the box */
+/* Code */
 pre { margin: 20px 0 8px; padding: 20px; overflow-x: auto; border: 1px solid #333; color-scheme: dark; background: #17181c; color: #d4d4d4; font: 15px/1.6 Consolas, Menlo, monospace; tab-size: 4; }
 pre code { font: inherit; }
 .matrix { font-size: 19px; }
@@ -178,7 +171,7 @@ pre code { font: inherit; }
 .number   { color: #b5cea8; }
 .comment  { color: #8fbf7f; }
 
-/* The same colours as Godot's script editor */
+/* Godot editor colours */
 .gdscript { background: #1a1a1a; color: #cdcfd2; }
 .gdscript .keyword      { color: #ff7085; }   /* func, self, false */
 .gdscript .flow         { color: #ff8ccc; }   /* if, return */
@@ -193,9 +186,7 @@ pre code { font: inherit; }
 .gdscript .comment      { color: #8f9093; }
 
 
-/* SPRITES
-   A sprite sheet is one wide picture with every frame side by side.
-   The box shows one frame, and the animation slides the sheet along behind it. */
+/* Sprite animations */
 .sprite {
   --scale: calc(var(--size, 4) * 1px);
   flex: none;
@@ -217,9 +208,9 @@ pre code { font: inherit; }
   to { background-position-x: calc(-1 * var(--wide, 24) * var(--frames) * var(--scale)); }
 }
 
-/* The art from each game, in a row */
+/* Game art */
 .art { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 28px 12px; margin: 22px 0 0; padding: 28px 16px; list-style: none; border: 1px solid #333; }
-.art:has(.boy) { border: 0; background: #85ceff; color: black; }   /* his dark hair needs a light background */
+.art:has(.boy) { border: 0; background: #85ceff; color: black; }
 .art li { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 12px; text-align: center; font-size: 15px; }
 .art img { width: 120px; image-rendering: pixelated; }
 .art .pillar { width: auto; height: 144px; }
@@ -229,34 +220,27 @@ pre code { font: inherit; }
 .box audio { margin: 0; }
 .graphs { display: grid; gap: 30px; }
 
-/* BulletAnt's mock-up room, the same shape as a gameplay clip */
+/* BulletAnt room mock-up */
 .mock-up { --pixel: clamp(2px, 0.4vw, 5px); aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: space-evenly; image-rendering: pixelated; }
 
-/* The two database tables on the population page */
-.tables { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: clamp(24px, 4vw, 60px); padding: clamp(12px, 3vw, 34px); border: 1px solid #333; background: color-mix(in oklab, var(--main), black 92%); }
-.tables ul { margin: 0; padding: 0; list-style: none; border: 1px solid #555; font: 15px/1.5 Consolas, Menlo, monospace; }
-.tables li { padding: 8px 10px; border-top: 1px solid #333; }
-.tables li:first-child { border: 0; background: var(--main); color: black; font-weight: 700; }
-.tables .match { position: relative; background: color-mix(in oklab, var(--main), black 70%); color: white; }
-.tables ul:first-child .match::after { content: ""; position: absolute; left: 100%; top: 50%; width: clamp(24px, 4vw, 60px); border-top: 2px dashed var(--main); }   /* joins the two tables */
 
-/* The gold ratings on JonFlix */
+/* JonFlix ratings */
 .user-rating { display: grid; place-items: center; width: 56px; height: 56px; border: 3px solid #ffd700; border-radius: 50%; color: #ffd700; font-size: 20px; }
 
 
-/* THE BOTTOM OF THE PAGE */
+/* Footer */
 footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 36px; padding-block: 30px 46px; }
-footer::before { content: ""; flex-basis: 100%; margin-bottom: 20px; border-top: 1px solid #333; }   /* the line above it */
+footer::before { content: ""; flex-basis: 100%; margin-bottom: 20px; border-top: 1px solid #333; }
 footer a { padding: 8px 0; }
 
 
-/* WIDER SCREENS */
+/* Bigger screens */
 @media (min-width: 800px) {
   header { grid-template-columns: 1fr auto 1fr; align-items: center; padding-block: 26px; }
   .logo { justify-self: start; }
   nav > ul { gap: 0 36px; }
   nav a { font-size: 14px; letter-spacing: 0.05em; }
-  .facts { grid-auto-flow: column; grid-auto-columns: 1fr; }   /* side by side */
+  .facts { grid-auto-flow: column; grid-auto-columns: 1fr; }
   .feature { grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); }
   .feature p { font-size: 19px; }
   .split, .two, .logos, .graphs { grid-template-columns: 1fr 1fr; }
@@ -272,14 +256,14 @@ footer a { padding: 8px 0; }
   .title { padding-top: 54px; }
   .title h1 > img:not(.pixels) { width: 480px; }
 }
-/* On a phone, the population report gets smaller so that more of it fits */
+/* Phones */
 
 @media (max-width: 500px) {
   .report table { font-size: 12px; }
   .report th, .report td { padding: 10px 7px; }
 }
 
-/* Some people get motion sick, so respect their computer's setting */
+/* Turn off animations for people who don't want them */
 @media (prefers-reduced-motion: reduce) {
   .sprite { animation: none; }
   * { transition: none !important; }
